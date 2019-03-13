@@ -10,7 +10,7 @@ This setup describes installing the following:
 Once setup is complete please verify the installation by running the talker-listener demo.
 
 # Install Ubuntu
-* Install Ubuntu 18 from, for example, an `.iso` image.
+Install Ubuntu 18 from an `.iso` image: https://howtoubuntu.org/how-to-install-ubuntu-18-04-bionic-beaver.
 
 # Download this Repository
 Download this repository for access to its scripts and code.  To clone ns3_gazebo:
@@ -20,7 +20,7 @@ Download this repository for access to its scripts and code.  To clone ns3_gazeb
     git clone https://github.com/nps-ros2/ns3_gazebo.git
 
 # Install ROS2
-Install ROS2 Crystal.  Run this script to automate this process:
+Install ROS2 Crystal: https://index.ros.org//doc/ros2/Installation/Linux-Install-Binary/.  You may run this script to automate this process:
 
     cd ~/git/ns3_gazebo/scripts
     ./install_ros2_crystal_binaries.bash
@@ -28,7 +28,7 @@ Install ROS2 Crystal.  Run this script to automate this process:
 This installation will fail if global variables are set for another ROS2 installation, for example if they are set by your `.bashrc` file.  We typically define global variables and source setup scripts in our `.bashrc` file so that global variables are defined when we open a new command window.  The easiest way to undefine global variables from a shell window is to remove any ROS2 definitions from our `.bashrc` file, close the shell window so we don't accidentally use it, then open a new shell window.
 
 # Generate Security Keys
-If you would like DDS Security (for example packet encryption) then generate a keystore and security keys for the demo's talker and listener nodes.  Later we will add environment variables to connect these to ROS2 Security.  Ref. https://github.com/ros2/sros2/blob/master/SROS2_Linux.md.
+If you would like DDS Security (for example for packet encryption) then generate a keystore and security keys for the demo's talker and listener nodes.  Later we will add environment variables to connect these to ROS2 Security.  Ref. https://github.com/ros2/sros2/blob/master/SROS2_Linux.md.
 
     source /opt/ros/crystal/setup.bash
     mkdir ~/sros2_demo
