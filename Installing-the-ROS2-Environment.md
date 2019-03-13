@@ -1,5 +1,3 @@
-Install ROS2 with Security based on instructions from https://github.com/ros2/sros2.
-
 This setup describes installing the following:
 
 * Ubuntu 18
@@ -7,7 +5,7 @@ This setup describes installing the following:
 * ROS2 Crystal
 * Security Keys for ROS2 topics
 
-Once setup is complete please verify the installation by running the talker-listener demo.
+Once setup is complete, please verify the installation by running the talker-listener demo.
 
 # Install Ubuntu
 Install Ubuntu 18 from an `.iso` image: https://howtoubuntu.org/how-to-install-ubuntu-18-04-bionic-beaver.
