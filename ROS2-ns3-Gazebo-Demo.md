@@ -19,7 +19,7 @@ Setup for this demo includes the following installation:
 Once setup is complete we run the talker-listener demo between separate network namespaces and between namespaces and the host.
 
 # Install the ROS2 environment
-Install the ROS2 environment as described in [[Installing the ROS2 Environment]].
+Install the ROS2 environment, see [[Installing the ROS2 Environment]].
 
 # Install ns-3
 Download ns-3.29 into `~/repos` using Mercurial (hg):
