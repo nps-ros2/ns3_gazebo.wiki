@@ -8,18 +8,18 @@ Setup for this demo includes the following installation:
 
 * The ROS2 environment:
     * Ubuntu 18
-    * NPS CAVR ROS2 DDS Repository files
+    * Scripts and programs contained in this repository (tailored for Ubuntu 18 and ROS2 Crystal)
     * ROS2 Crystal
-    * Security Keys
+    * Security Keys for ROS2 topics
 * ns-3 (ns-3.29)
 * ns-3 Wifi Emulator Program
-* Network Namespaces
+* Network Namespaces and their network setup
 * Global Variables
 
-Once setup is complete we run the talker-listener demo between two separate network namespaces and between namespaces and the host.
+Once setup is complete we run the talker-listener demo between separate network namespaces and between namespaces and the host.
 
 # Install the ROS2 environment
-Install the ROS2 environment as described in [Installing the ROS2 Environment](installing the ros2 environment).
+Install the ROS2 environment as described in [[Installing the ROS2 Environment]].
 
 # Install ns-3
 Download ns-3.29 into `~/repos` using Mercurial (hg):
@@ -44,18 +44,18 @@ Copy `lxc_ns3_wifi` Wifi emulator program from the repository to the ns-3 `scrat
 
     cd ~/repos/ns-3-allinone/ns-3.29
     mkdir scratch
-    cp ~/gitlab/ros2_dds/ns3/src/lxc_ns3_wifi.cc scratch
+    cp ~/git/ns3_gazebo/src/lxc_ns3_wifi.cc scratch
     ./waf build
 
 # Install Network Namespaces and Network Topology
-Install network namespaces and connect them:
+Install network namespaces and connect the network:
 
-    cd ~/gitlab/ros2_dds/ns3/net_namespace
+    cd ~/git/ns3_gazebo/scripts
     sudo ./nns_setup.py setup
 
-The result is similar to this, but with five available network namespaces:
+Here is the resulting network namespace and network topology, but with five namespaces instead of just two:
 
-zzzzzzz
+![network namespace and network topology](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_simple.png)
 
 Where:
 
@@ -69,10 +69,6 @@ Open a window and start the ns-3 Wifi network simulator:
 
     cd ~/repos/ns-3-allinone/ns-3.29
     ./waf --run lxc_ns3_wifi
-
-or run with GDB:
-
-    ./waf --run lxc_ns3_wifi --command-template="gdb --args %s"
 
 Open a window and start a bash process that uses network namespace `nns1`:
 
@@ -99,5 +95,5 @@ Several talker/listener test combinations are interesting and may be validated u
 # Teardown
 Remove network namespaces and associated network settings:
 
-    cd ~/gitlab/ros2_dds/ns3/net_namespace
+    cd ~/git/ns3_gazebo/scripts
     sudo ./nns_setup.py teardown
