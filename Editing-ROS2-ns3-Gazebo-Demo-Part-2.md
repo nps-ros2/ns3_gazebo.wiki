@@ -36,7 +36,7 @@ Here are some commands taken from `gazebo_ros_diff_drive_demo.world`:
       ros2 run tf2_ros tf2_echo chassis right_wheel
       ros2 run tf2_ros tf2_echo chassis left_wheel
 
-Try one at a command prompt:
+Try one at a command prompt to see that something happens:
 
     ros2 topic pub /demo/cmd_demo geometry_msgs/Twist '{linear: {x: 1.0}}' -1
 
