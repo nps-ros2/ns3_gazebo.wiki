@@ -62,7 +62,13 @@ Where:
 * Robot autonomy happens across simulated ns-3 Wifi using subnet 10.0.0.
 * Robot physics happens directly with Gazebo on the host using separate individual subnets: 10.0.1, 10.0.2, etc.
 
-# Run the Demo
+Note: You may remove network namespaces and associated network settings by running `nns_setup.py` with the `teardown` option:
+
+    cd ~/git/ns3_gazebo/scripts
+    sudo ./nns_setup.py teardown
+
+
+# Run the Talker Listener Demo
 Run the Demo using ns-3 and the namespaces.  Use Wireshark, if desired, to capture and inspect Network traffic.
 
 Open a window and start the ns-3 Wifi network simulator:
@@ -92,8 +98,5 @@ Several talker/listener test combinations are interesting and may be validated u
 * nns talker to multiple nns listeners with ns3.
 * nns talker to multiple nns listeners with ns3 turned off; listeners will stop listening.
 
-# Teardown
-Remove network namespaces and associated network settings:
-
-    cd ~/git/ns3_gazebo/scripts
-    sudo ./nns_setup.py teardown
+# Next
+We install Gazebo and run the Differential Drive demo in [[Editing ROS2 ns3 Gazebo Demo Part 2]].
