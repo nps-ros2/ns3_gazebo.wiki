@@ -13,7 +13,7 @@ Gazebo does not interface with ROS directly.  Install packages so ROS2 Crystal c
 
     sudo apt install ros-crystal-gazebo-ros-pkgs
 
-These packages include several demo worlds, see https://github.com/ros-simulation/gazebo_ros_pkgs/tree/ros2/gazebo_plugins/worlds.  We will use `gazebo_ros_diff_drive_demo.world`.
+These packages include several demo worlds.  We will use https://github.com/ros-simulation/gazebo_ros_pkgs/blob/ros2/gazebo_plugins/worlds/gazebo_ros_diff_drive_demo.world, which uses `libgazebo_ros_diff_drive.so` from https://github.com/ros-simulation/gazebo_ros_pkgs/blob/ros2/gazebo_plugins/src/gazebo_ros_diff_drive.cpp.
 
 Add core tools:
 
