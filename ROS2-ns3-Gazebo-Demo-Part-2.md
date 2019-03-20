@@ -40,3 +40,34 @@ Try one at a command prompt to see that something happens:
 
     ros2 topic pub /demo/cmd_demo geometry_msgs/Twist '{linear: {x: 1.0}}' -1
 
+# Install `diff_drive` packages
+
+* Install this repository:
+
+      mkdir ~/gits
+      cd ~/gits
+      git clone https://github.com/nps-ros2/ns3_gazebo.git
+
+* Build the differential drive robot as a ROS2 package.  This package will contain a ROS2 node that will listen to telemetry information from Gazebo `diff_drive` physics robot.
+
+      cd ~/gits/ns3_gazebo/diff_drive_robot
+      colcon build
+      source install/local_setup.bash
+
+* Build `diff_drive_main`.  This is under development and will change.
+
+      cd ~/gits/ns3_gazebo/diff_drive_main
+      colcon build
+
+# Start the `diff_drive` demo
+
+* Start Gazebo with the Differential Drive demo:
+
+      gazebo --verbose /opt/ros/crystal/share/gazebo_plugins/worlds/gazebo_ros_diff_drive_demo.world
+
+* Start `diff_drive_main`
+* Source and then start `diff_drive_main`.  This is under development and will change.
+
+      cd ~/gits/ns3_gazebo/diff_drive_main
+      source install/setup.bash
+      ros2 run diff_drive_main diff_drive_main
