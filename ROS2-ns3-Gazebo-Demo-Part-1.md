@@ -99,4 +99,4 @@ Several talker/listener test combinations are interesting and may be validated u
 * nns talker to multiple nns listeners with ns3 turned off; listeners will stop listening.
 
 # Next
-We install Gazebo and run the Differential Drive demo in [[Editing ROS2 ns3 Gazebo Demo Part 2]].
+We install Gazebo and run the Differential Drive demo in [[ROS2 ns3 Gazebo Demo Part 2]].
