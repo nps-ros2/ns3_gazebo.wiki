@@ -6,17 +6,13 @@ In this demo we set up and run ROS2 talker and listener nodes in separate Networ
 # Setup
 Setup for this demo includes the following installation:
 
-* The ROS2 environment:
-    * Ubuntu 18
-    * Scripts and programs contained in this repository (tailored for Ubuntu 18 and ROS2 Crystal)
-    * ROS2 Crystal
-    * Security Keys for ROS2 topics
-* ns-3 (ns-3.29)
-* ns-3 Wifi Emulator Program
+* The ROS2 environment, see [[Installing the ROS2 Environment]]
+* The ns-3 (ns-3.29) Network Simulator
+* The ns-3 Wifi Emulator Program
 * Network Namespaces and their network setup
 * Global Variables
 
-Once setup is complete we run the talker-listener demo between separate network namespaces and between namespaces and the host.
+Once setup is complete we run the talker-listener demo between separate network namespaces and between Gazebo and the host.
 
 # Install the ROS2 environment
 Install the ROS2 environment, see [[Installing the ROS2 Environment]].
@@ -40,11 +36,11 @@ Using the ns-3 `waf` build tool configure and build ns-3 from source:
     ./waf build
 
 # Build the ns-3 Wifi Eemulator Program
-Copy `lxc_ns3_wifi` Wifi emulator program from the repository to the ns-3 `scratch/` path, then build it.  This program will simulate the Wifi network between robot nodes:
+Copy `nns_ns3_wifi` Wifi emulator program from the repository to the ns-3 `scratch/` path, then build it.  This program will simulate the Wifi network between robot nodes:
 
     cd ~/repos/ns-3-allinone/ns-3.29
     mkdir scratch
-    cp ~/git/ns3_gazebo/src/lxc_ns3_wifi.cc scratch
+    cp ~/git/ns3_gazebo/src/nns_ns3_wifi.cc scratch
     ./waf build
 
 # Install Network Namespaces and Network Topology
@@ -74,7 +70,7 @@ Run the Demo using ns-3 and the namespaces.  Use Wireshark, if desired, to captu
 Open a window and start the ns-3 Wifi network simulator:
 
     cd ~/repos/ns-3-allinone/ns-3.29
-    ./waf --run lxc_ns3_wifi
+    ./waf --run nns_ns3_wifi
 
 Open a window and start a bash process that uses network namespace `nns1`:
 
