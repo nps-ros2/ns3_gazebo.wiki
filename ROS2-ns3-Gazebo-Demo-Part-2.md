@@ -1,1 +1,142 @@
-[TBD]
+This demo requires setup performed in [[ROS2 ns3 Gazebo Demo Part 1]].
+
+In part 2 we install Gazebo and then run the Gazebo Differential Drive demo shown at http://gazebosim.org/tutorials?tut=ros2_installing&cat=connect_ros.  But here we use the differential drive robot to manipulate the antenna position of the talker robot in our talker/listener demo.  We will move the differential drive demo to observe that the listener begins to fail listening to the talker at a distance of about 20 meters.
+
+# Setup
+Setup for part 2 includes the following installation:
+
+* Gazebo 9
+* A ns-3 Wifi Emulator program modified to interact with Gazebo
+* More Global variables
+
+Once setup is complete we run the talker-listener demo over the Wifi emulator while manipulating the antenna position of the talker by issuing ROS2 Twist commands to a differential drive robot modeled in Gazebo.
+
+# Install Gazebo
+Install Gazebo 9 per http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install:
+
+    curl -sSL http://get.gazebosim.org | sh
+
+Open Gazebo to verify that it comes up:
+
+    gazebo
+
+Gazebo does not interface with ROS directly.  Install packages so ROS2 Crystal can interface with Gazebo9:
+
+    sudo apt install ros-crystal-gazebo-ros-pkgs
+
+We will use the Differential Drive Demo robot packaged in `ros-crystal-gazebo-ros-pkgs`.  Here are some details about the Differential Drive demo:
+
+* World file: https://github.com/ros-simulation/gazebo_ros_pkgs/blob/ros2/gazebo_plugins/worlds/gazebo_ros_diff_drive_demo.world.  Example construction: http://gazebosim.org/tutorials?tut=build_robot.
+* Source file: https://github.com/ros-simulation/gazebo_ros_pkgs/blob/ros2/gazebo_plugins/src/gazebo_ros_diff_drive.cpp which makes `libgazebo_ros_diff_drive.so`.  Source code example: http://gazebosim.org/tutorials/?tut=plugins_hello_world.
+* Commands suggested in `gazebo_ros_diff_drive_demo.world` are:
+
+      Gazebo ROS differential drive plugin demo
+      Try sending commands:
+        ros2 topic pub /demo/cmd_demo geometry_msgs/Twist '{linear: {x: 1.0}}' -1
+        ros2 topic pub /demo/cmd_demo geometry_msgs/Twist '{angular: {z: 0.1}}' -1
+      Try listening to odometry:
+        ros2 topic echo /demo/odom_demo
+      Try listening to TF:
+        ros2 run tf2_ros tf2_echo odom chassis
+        ros2 run tf2_ros tf2_echo chassis right_wheel
+        ros2 run tf2_ros tf2_echo chassis left_wheel
+
+Add core tools:
+
+    sudo apt install ros-crystal-ros-core
+
+Please verify that your Gazebo installation works by starting Gazebo with the Differential Drive demo:
+
+    gazebo --verbose /opt/ros/crystal/share/gazebo_plugins/worlds/gazebo_ros_diff_drive_demo.world
+
+Try a differential drive robot Twist command at a command prompt to see that the robot moves:
+
+    ros2 topic pub /demo/cmd_demo geometry_msgs/Twist '{linear: {x: 1.0}}' -1
+
+Stop Gazebo.
+
+# Build the `diff_drive_ns3` Program
+The `diff_drive_ns3` program has two parts:
+
+* The ns-3 part that runs the network simulator so that Wifi passes between network namespaces.
+* The ROS2 Node part that listens to odometry messages from Gazebo Physics and updates the ns-3 antenna location in network namespace 0.
+
+Because both the ns-3 part and the ROS2 Node parts block, one part is run from a thread.  When exiting the `diff_drive_ns3` program, you will need to press Ctrl-C twice to exit both parts.
+
+Because ns-3 programs are natively built using the WAF build tool and ROS2 Nodes are natively built using the Colcon build tool, we use Colcon to build `diff_drive_ns3` and define global variables and hardcoded paths for reaching the ns-3 components that we installed when we installed ns-3 in Demo Part 1.  So add this to your `.initrc` file so that the ns-3 parts of `diff_drive_ns3` can build and so that the ns-3 parts of `diff_drive_ns3` can run:
+
+    # ns-3 compatibility
+    export LD_LIBRARY_PATH=~/repos/ns-3-allinone/ns-3.29/build/lib:$LD_LIBRARY_PATH
+    export PATH=/home/bdallen/repos/ns-3-allinone/ns-3.29/build/src/fd-net-device:/home/bdallen/repos/ns-3-allinone/ns-3.29/build/src/tap-bridge:$PATH
+
+Start a new terminal so these ns-3 compatibility global variables are present in your command shell.
+
+Now Build the `diff_drive_ns3` program in the `diff_drive_ns3` package in the `ros2_ws` workspace by building all packages in `ros2_ws`:
+
+    cd ~/gitlab/ros2_ws/src
+    colcon build
+
+The `diff_drive_ns3` package will contain a ROS2 node that listens to telemetry information from the Gazebo diff drive demo robot associated with `gazebo_ros_diff_drive_demo.world`.
+
+# Run `diff_drive_ns3`
+First, make sure you started a new terminal so ns-3 global variables are present in your command shell.
+
+Source your workspace setup so you can launch the `diff_drive_ns3` program from ROS2.  You may want to put this in your `.bashrc` file, too:
+
+    source ~/gitlab/ros2_ws/src/install/setup.bash
+
+Start `diff_drive_ns3`:
+
+    ros2 run diff_drive_ns3 diff_drive_ns3
+
+When Gazebo starts, the `diff_drive_ns3` program will begin displaying the location of the diff drive robot and storing that position into the Wifi antenna location used in network namespace 1 (`nns1`).
+
+# Start Gazebo
+Start Gazebo with the diff drive demo world:
+
+    gazebo --verbose /opt/ros/crystal/share/gazebo_plugins/worlds/gazebo_ros_diff_drive_demo.world
+
+Sometimes Gazebo doesn't start because a previous run has not fully shut down.  Try `killall gzserver`.
+
+If you like, you may prefer to start the diff drive demo world without the GUI:
+
+    gzserver --verbose /opt/ros/crystal/share/gazebo_plugins/worlds/gazebo_ros_diff_drive_demo.world
+
+# Start the Talker Listener Demo
+Start the Talker Listener Demo, if not still running from Part 1:
+
+Open a window and start a bash process that uses network namespace `nns1`:
+
+    sudo ip netns exec nns1 /bin/bash
+
+and start a talker
+
+    ros2 run demo_nodes_cpp talker
+
+Open a window for another network namespace:
+
+    sudo ip netns exec nns2 /bin/bash
+
+and start a listener
+
+    ros2 run demo_nodes_cpp listener
+
+# Move the diff drive robot
+Move the diff drive robot to move the antenna.
+
+* The antenna location of `nns1` is x=0,y=0,z=0.
+* The antenna location of `nns2` is x=5,y=0,z=0.
+* Moving the diff_drive robot moves the antenna location of `nns1`.
+* The listener in the talker/listener demo will begin to fail at about 20 meters separation.
+
+Open a command window from which to publish Twist messages in order to move the diff_drive robot.
+
+Move positive x continuous:
+
+    ros2 topic pub /demo/cmd_demo geometry_msgs/Twist '{linear: {x: 1.0}}' -1
+
+Move negative x continuous:
+
+    ros2 topic pub /demo/cmd_demo geometry_msgs/Twist '{linear: {x: -1.0}}' -1
+
+Note: these publish operations are not always received by the Gazebo Physics engine.  You may need to repeat them to make them take hold.  You may observe the x location in the window running `diff_drive_ns3`.
