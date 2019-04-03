@@ -13,14 +13,14 @@ Install Ubuntu 18 from an `.iso` image: https://howtoubuntu.org/how-to-install-u
 # Download this Repository
 Download this repository for access to its scripts and code.  To clone ns3_gazebo:
 
-    mkdir ~/git
-    cd ~/git
+    mkdir ~/gits
+    cd ~/gits
     git clone https://github.com/nps-ros2/ns3_gazebo.git
 
 # Install ROS2
 Install ROS2 Crystal: https://index.ros.org//doc/ros2/Installation/Linux-Install-Binary/.  You may run this script to automate this process:
 
-    cd ~/git/ns3_gazebo/scripts
+    cd ~/gits/ns3_gazebo/scripts
     ./install_ros2_crystal_binaries.bash
 
 This installation will fail if global variables are set for another ROS2 installation, for example if they are set by your `.bashrc` file.  We typically define global variables and source setup scripts in our `.bashrc` file so that global variables are defined when we open a new command window.  The easiest way to undefine global variables from a shell window is to remove any ROS2 definitions from our `.bashrc` file, close the shell window so we don't accidentally use it, then open a new shell window.
