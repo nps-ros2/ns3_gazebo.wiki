@@ -58,38 +58,37 @@ Stop Gazebo.
 # Build the `diff_drive_ns3` Program
 The `diff_drive_ns3` program has two parts:
 
-* The ns-3 part that runs the network simulator so that Wifi passes between network namespaces.
-* The ROS2 Node part that listens to odometry messages from Gazebo Physics and updates the ns-3 antenna location in network namespace 0.
+* The ns-3 part that runs the network simulator which passes Wifi traffic between network namespaces.
+* The ROS2 Node part that listens to odometry messages from the Diff Drive robot modeled in Gazebo and updates the ns-3 antenna location in network namespace `nns1`.
 
 Because both the ns-3 part and the ROS2 Node parts block, one part is run from a thread.  When exiting the `diff_drive_ns3` program, you will need to press Ctrl-C twice to exit both parts.
 
-Because ns-3 programs are natively built using the WAF build tool and ROS2 Nodes are natively built using the Colcon build tool, we use Colcon to build `diff_drive_ns3` and define global variables and hardcoded paths for reaching the ns-3 components that we installed when we installed ns-3 in Demo Part 1.  So add this to your `.initrc` file so that the ns-3 parts of `diff_drive_ns3` can build and so that the ns-3 parts of `diff_drive_ns3` can run:
+Because ns-3 programs are natively built using the WAF build tool and ROS2 Nodes are natively built using the Colcon build tool, we use Colcon to build `diff_drive_ns3` and define global variables and hardcoded paths for reaching the ns-3 components that we installed when we installed ns-3 in Demo Part 1.  In other words, please add this to your `.initrc` file so that the ns-3 parts of `diff_drive_ns3` can build and so that the ns-3 parts of `diff_drive_ns3` can run:
 
     # ns-3 compatibility
     export LD_LIBRARY_PATH=~/repos/ns-3-allinone/ns-3.29/build/lib:$LD_LIBRARY_PATH
-    export PATH=/home/bdallen/repos/ns-3-allinone/ns-3.29/build/src/fd-net-device:/home/bdallen/repos/ns-3-allinone/ns-3.29/build/src/tap-bridge:$PATH
+    export PATH=$HOME/repos/ns-3-allinone/ns-3.29/build/src/fd-net-device:$HOME/repos/ns-3-allinone/ns-3.29/build/src/tap-bridge:$PATH
 
 Start a new terminal so these ns-3 compatibility global variables are present in your command shell.
 
-Now Build the `diff_drive_ns3` program in the `diff_drive_ns3` package in the `ros2_ws` workspace by building all packages in `ros2_ws`:
+Now Build the `diff_drive_ns3` program:
 
-    cd ~/gitlab/ros2_ws/src
+    cd ~/gits/ns3_gazebo/ns3_gazebo_ws
     colcon build
 
-The `diff_drive_ns3` package will contain a ROS2 node that listens to telemetry information from the Gazebo diff drive demo robot associated with `gazebo_ros_diff_drive_demo.world`.
-
 # Run `diff_drive_ns3`
-First, make sure you started a new terminal so ns-3 global variables are present in your command shell.
+Source your `ns3_gazebo_ws` workspace setup so you can launch the `diff_drive_ns3` program from ROS2.  You may want to put this in your `.bashrc` file, too:
 
-Source your workspace setup so you can launch the `diff_drive_ns3` program from ROS2.  You may want to put this in your `.bashrc` file, too:
-
-    source ~/gitlab/ros2_ws/src/install/setup.bash
+    source ~/gits/ns3_gazebo/ns3_gazebo_ws/install/setup.bash
 
 Start `diff_drive_ns3`:
 
     ros2 run diff_drive_ns3 diff_drive_ns3
 
-When Gazebo starts, the `diff_drive_ns3` program will begin displaying the location of the diff drive robot and storing that position into the Wifi antenna location used in network namespace 1 (`nns1`).
+When `diff_drive_ns3` starts running, two things will happen:
+
+* Traffic will flow between network namespaces by passing through the ns-3 Wifi network simultor.
+* When Gazebo starts, the location of the diff drive robot will be displayed and will also be set as the Wifi antenna location used for network namespace 1 (`nns1`).
 
 # Start Gazebo
 Start Gazebo with the diff drive demo world:
@@ -124,7 +123,7 @@ and start a listener
 # Move the diff drive robot
 Move the diff drive robot to move the antenna.
 
-* The antenna location of `nns1` is x=0,y=0,z=0.
+* The antenna starting location of `nns1` is x=0,y=0,z=0.
 * The antenna location of `nns2` is x=5,y=0,z=0.
 * Moving the diff_drive robot moves the antenna location of `nns1`.
 * The listener in the talker/listener demo will begin to fail at about 20 meters separation.
