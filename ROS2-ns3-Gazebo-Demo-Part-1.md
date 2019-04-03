@@ -18,7 +18,8 @@ Once setup is complete we run the talker-listener demo between separate network 
 Install the ROS2 environment, see [[Installing the ROS2 Environment]].
 
 # Install ns-3
-Download ns-3.29 into `~/repos` using Mercurial (hg):
+Download ns-3.29 into `~/repos` using Mercurial (hg).
+We will use the ns-3 Network Simulator to simulate Wifi communication between robots:
 
     sudo apt-get install mercurial
     mkdir ~/repos
@@ -40,13 +41,13 @@ Copy `nns_ns3_wifi` Wifi emulator program from the repository to the ns-3 `scrat
 
     cd ~/repos/ns-3-allinone/ns-3.29
     mkdir scratch
-    cp ~/git/ns3_gazebo/src/nns_ns3_wifi.cc scratch
+    cp ~/gits/ns3_gazebo/src/nns_ns3_wifi.cc scratch
     ./waf build
 
 # Install Network Namespaces and Network Topology
 Install network namespaces and connect the network:
 
-    cd ~/git/ns3_gazebo/scripts
+    cd ~/gits/ns3_gazebo/scripts
     sudo ./nns_setup.py setup
 
 Here is the resulting network namespace and network topology, but with five namespaces instead of just two:
@@ -60,12 +61,12 @@ Where:
 
 Note: You may remove network namespaces and associated network settings by running `nns_setup.py` with the `teardown` option:
 
-    cd ~/git/ns3_gazebo/scripts
+    cd ~/gits/ns3_gazebo/scripts
     sudo ./nns_setup.py teardown
 
 
 # Run the Talker Listener Demo
-Run the Demo using ns-3 and the namespaces.  Use Wireshark, if desired, to capture and inspect Network traffic.
+Run the Talker Listener Demo using ns-3 and the namespaces.  Use Wireshark, if desired, to capture and inspect Network traffic.
 
 Open a window and start the ns-3 Wifi network simulator:
 
@@ -95,4 +96,4 @@ Several talker/listener test combinations are interesting and may be validated u
 * nns talker to multiple nns listeners with ns3 turned off; listeners will stop listening.
 
 # Next
-We install Gazebo and run the Differential Drive demo in [[ROS2 ns3 Gazebo Demo Part 2]].
+In [[ROS2 ns3 Gazebo Demo Part 2]] we install Gazebo and run the Differential Drive demo to move the talker's Wifi antenna.  We demonstrate that the listener fails to receive the talker's messages when the antenna distance exceeds about 20 meters.
