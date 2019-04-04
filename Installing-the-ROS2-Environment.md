@@ -32,8 +32,8 @@ If you would like DDS Security (for example for packet encryption) then generate
     mkdir ~/sros2_demo
     cd ~/sros2_demo
     ros2 security create_keystore demo_keys
-    ros2 security create_key demo_keys talker
-    ros2 security create_key demo_keys listener
+    ros2 security create_key demo_keys /talker
+    ros2 security create_key demo_keys /listener
 
 # Set Global Variables
 Global variables must be set so the following can happen:
