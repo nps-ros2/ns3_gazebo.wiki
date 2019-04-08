@@ -27,7 +27,7 @@ Where:
 * **Simulated Physics** within Gazebo controls robot position and velocity.  The Real Autonomy logic of a robot interact directly with the Simulated Physics of the same robot using ROS2 messages and services.
 * **Simulated Wifi** provided by the ns-3 Network Simulator enables simulated Wifi traffic between robot autonomy components running within network namespaces.
 
-Here are the flows between these components:
+Here are the data flows between these components:
 
 ![Flows between components](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/simulated_flows.png)
 
