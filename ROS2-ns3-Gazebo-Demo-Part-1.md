@@ -3,6 +3,27 @@ In this demo we set up and run ROS2 talker and listener nodes in separate Networ
 * ROS2 autonomy communicates over Wifi
 * ROS2 physics communicates directly with Gazebo running on the host.
 
+# Motivation
+It is not practical to test robot autonomy logic and Wifi performance using real robots.
+
+Here is an illustration showing the physical and Wifi components involved:
+
+![Real robots](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/real.png)
+
+Instead, we test robot autonomy logic by distributing robots across several domains:
+
+* Real robot autonomy runs in separate network namespaces.
+* Simulated robot physics runs within the Gazebo robot simulation engine.
+* Simulated robot Wifi networking flows between robots via the ns-3 Network Simulator.
+
+Here is an illustration showing robot autonomy running with simulated physics and simulated Wifi:
+
+![Simulated robots](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/simulated.png)
+
+Where:
+
+* **Network Namespaces (nns)** provide separate network domains within one computer.  Robot autonomy communicating between network namespace domains will have their Wifi
+
 # Setup
 Setup for this demo includes the following installation:
 
@@ -59,7 +80,7 @@ Where:
 * Robot autonomy happens across simulated ns-3 Wifi using subnet 10.0.0.
 * Robot physics happens directly with Gazebo on the host using separate individual subnets: 10.0.1, 10.0.2, etc.
 
-Note: You may remove network namespaces and associated network settings by running `nns_setup.py` with the `teardown` option:
+Note: When done, you may remove network namespaces and associated network settings by running `nns_setup.py` with the `teardown` option:
 
     cd ~/gits/ns3_gazebo/scripts
     sudo ./nns_setup.py teardown
