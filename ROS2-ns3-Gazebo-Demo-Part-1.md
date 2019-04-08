@@ -6,17 +6,17 @@ In this demo we set up and run ROS2 talker and listener nodes in separate Networ
 # Motivation
 It is not practical to test robot autonomy logic and Wifi performance using real robots.
 
-Here is an illustration showing the physical and Wifi components involved:
+Here is an illustration showing the physical components involved:
 
 ![Real robots](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/real.png)
 
-Instead, we test robot autonomy logic by distributing robots across several domains:
+Instead, we test robot autonomy logic on one computer by distributing robot components across several domains:
 
 * Real robot autonomy runs in separate network namespaces.
 * Simulated robot physics runs within the Gazebo robot simulation engine.
-* Simulated robot Wifi networking flows between robots via the ns-3 Network Simulator.
+* Simulated robot Wifi networking flows between robots through the ns-3 Network Simulator.
 
-Here is an illustration showing robot autonomy running with simulated physics and simulated Wifi:
+Here is an illustration showing robot autonomy running on one computer using distributed robot components:
 
 ![Simulated robots](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/simulated.png)
 
