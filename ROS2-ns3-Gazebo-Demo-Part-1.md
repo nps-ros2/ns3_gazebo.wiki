@@ -84,7 +84,7 @@ Install network namespaces and connect the network:
     cd ~/gits/ns3_gazebo/scripts
     sudo ./nns_setup.py setup
 
-Here is the resulting network namespace and network topology, but with five namespaces instead of just two:
+Here is the resulting network namespace and network topology.  The setup script creates five namespaces instead of just the two shown here:
 
 ![network namespace and network topology](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_simple.png)
 
