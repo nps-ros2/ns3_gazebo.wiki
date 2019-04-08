@@ -22,7 +22,10 @@ Here is an illustration showing robot autonomy running with simulated physics an
 
 Where:
 
-* **Network Namespaces (nns)** provide separate network domains within one computer.  Robot autonomy communicating between network namespace domains will have their Wifi
+* **Network Namespaces (nns)** provide network separation within one system so that ROS2 messages and services pass between robot autonomy components using simulated Wifi.
+* **Real Autonomy** logic runs within isolated Network Namespaces.  Robot communication between network namespace domains will have their Wifi communication (latency, loss, etc) modeled based on antenna location modeled by Gazebo physics.  This works because Gazebo forwards antenna locations to the ns-3 Network Simulator for positional antenna modeling.
+* **Simulated Physics** within Gazebo controls robot position and velocity.  The Real Autonomy logic of a robot interact directly with the Simulated Physics of the same robot using ROS2 messages and services.
+* **Simulated Wifi** provided by the ns-3 Network Simulator enables simulated Wifi traffic between robot autonomy components running within network namespaces.
 
 # Setup
 Setup for this demo includes the following installation:
