@@ -27,7 +27,7 @@ Gazebo does not interface with ROS directly.  Install packages so ROS2 Crystal c
 We will use the Differential Drive Demo robot packaged in `ros-crystal-gazebo-ros-pkgs`.  Here are some details about the Differential Drive demo:
 
 * World file: https://github.com/ros-simulation/gazebo_ros_pkgs/blob/ros2/gazebo_plugins/worlds/gazebo_ros_diff_drive_demo.world.  Example construction: http://gazebosim.org/tutorials?tut=build_robot.
-* Source file: https://github.com/ros-simulation/gazebo_ros_pkgs/blob/ros2/gazebo_plugins/src/gazebo_ros_diff_drive.cpp which makes `libgazebo_ros_diff_drive.so`.  Source code example: http://gazebosim.org/tutorials/?tut=plugins_hello_world.
+* Source file: https://github.com/ros-simulation/gazebo_ros_pkgs/blob/ros2/gazebo_plugins/src/gazebo_ros_diff_drive.cpp and https://github.com/ros-simulation/gazebo_ros_pkgs/blob/ros2/gazebo_plugins/include/gazebo_plugins/gazebo_ros_diff_drive.hpp which makes `libgazebo_ros_diff_drive.so`.  Source code example: http://gazebosim.org/tutorials/?tut=plugins_hello_world.
 * Commands suggested in `gazebo_ros_diff_drive_demo.world` are:
 
       Gazebo ROS differential drive plugin demo
