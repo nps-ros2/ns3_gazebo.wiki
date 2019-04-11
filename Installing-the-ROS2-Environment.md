@@ -26,7 +26,7 @@ Install ROS2 Crystal: https://index.ros.org//doc/ros2/Installation/Linux-Install
 This installation will fail if global variables are set for another ROS2 installation, for example if they are set by your `.bashrc` file.  We typically define global variables and source setup scripts in our `.bashrc` file so that global variables are defined when we open a new command window.  The easiest way to undefine global variables from a shell window is to remove any ROS2 definitions from our `.bashrc` file, close the shell window so we don't accidentally use it, then open a new shell window.
 
 # Generate Security Keys
-If you would like DDS Security (for example for packet encryption) then generate a keystore and security keys for the demo's talker and listener nodes.  Later we will add environment variables to connect these to ROS2 Security.  Ref. https://github.com/ros2/sros2/blob/master/SROS2_Linux.md.
+If you would like DDS Security (for example for packet encryption) then generate a keystore and security keys for the demo's talker and listener nodes.  Later we will add environment variables instructing ROS2 to use these settings.  Ref. https://github.com/ros2/sros2/blob/master/SROS2_Linux.md.
 
     source /opt/ros/crystal/setup.bash
     mkdir ~/sros2_demo
@@ -36,12 +36,12 @@ If you would like DDS Security (for example for packet encryption) then generate
     ros2 security create_key demo_keys /listener
 
 # Set Global Variables
-Global variables must be set so the following can happen:
+Global variables must be set in your command window so that the following can happen:
 
 * ROS2 Crystal can be found.
 * Desired security settings are configured.
 
-Put ROS2 setup code at the bottom of your `.bashrc` file so it can execute when your command windows are opened.  Alternatively, execute ROS2 setup code in your command windows before running ROS2 code.
+Put ROS2 setup code at the bottom of your `~/.bashrc` file so it can execute when your command windows are opened.  Alternatively, run ROS2 setup code in your command windows before running ROS2 code.  This setup is required so that ROS2 tools and resources can be found and so your ROS2 security settings are defined.
 
 Here is the setup code to issue before using ROS2 and ROS2 with Security:
 
