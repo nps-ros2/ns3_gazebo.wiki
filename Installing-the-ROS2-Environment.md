@@ -41,7 +41,7 @@ Global variables must be set in your command window so that the following can ha
 * ROS2 Crystal can be found.
 * Desired security settings are configured.
 
-Put ROS2 setup code at the bottom of your `~/.bashrc` file so it can execute when your command windows are opened.  Alternatively, run ROS2 setup code in your command windows before running ROS2 code.  This setup is required so that ROS2 tools and resources can be found and so your ROS2 security settings are defined.
+Put ROS2 setup code at the bottom of your `~/.bashrc` file so it can execute when your command windows are opened.  Alternatively, run this ROS2 setup code in your command windows before running ROS2 code.  This setup is required so that ROS2 tools and resources can be found and so your ROS2 security settings are defined.
 
 Here is the setup code to issue before using ROS2 and ROS2 with Security:
 
