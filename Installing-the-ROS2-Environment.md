@@ -45,9 +45,8 @@ Global variables are set by exporting them in your command window shell.  This c
 
 Put the following ROS2 setup code at the bottom of your `~/.bashrc` file so it can execute when your command windows are opened.  Alternatively, run this ROS2 setup code in your command windows before running ROS2 code.  If you did not generate security keys then do not put in the `Security` part:
 
-    # ROS2 with Fast-RTPS
+    # ROS2 Crystal
     source /opt/ros/crystal/setup.bash
-    export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 
     # Security
     export ROS_SECURITY_ROOT_DIRECTORY=~/sros2_demo/demo_keys
