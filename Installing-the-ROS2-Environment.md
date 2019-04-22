@@ -38,12 +38,12 @@ If you would like DDS Security (for example for packet encryption) then generate
 # Set Global Variables
 Global variables must be set in your command window so that the following can happen:
 
-* ROS2 Crystal can be found.
-* Desired security settings are configured.
+* ROS2 Crystal tools and resources can be found.
+* Desired DDS security settings are configured.
 
-Put the following ROS2 setup code at the bottom of your `~/.bashrc` file so it can execute when your command windows are opened.  Alternatively, run this ROS2 setup code in your command windows before running ROS2 code.  This setup is required so that ROS2 tools and resources can be found and so your ROS2 security settings are defined.  If you did not generate security keys then skip the `Security` part.
+Global variables are set by exporting them in your command window shell.  This can be done by exporting them directly, by sourcing a script that exports them, or by updating your `~/.bashrc` file so that it sets them when your command window opens up.  We recommend that you use the `~/.bashrc` approach and then close and open all command windows so that your ROS2 and Security global variables will be exported and present when you open new ones.
 
-Here is the setup code to issue before using ROS2 and ROS2 with Security:
+Put the following ROS2 setup code at the bottom of your `~/.bashrc` file so it can execute when your command windows are opened.  Alternatively, run this ROS2 setup code in your command windows before running ROS2 code.  If you did not generate security keys then do not put in the `Security` part:
 
     # ROS2 with Fast-RTPS
     source /opt/ros/crystal/setup.bash
