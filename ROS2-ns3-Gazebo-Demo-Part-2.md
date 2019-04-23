@@ -83,10 +83,13 @@ Start `diff_drive_ns3_ros2`:
 
     ros2 run diff_drive_ns3_ros2 diff_drive_ns3_ros2
 
-When `diff_drive_ns3_ros2` starts running, two things will happen:
+When `diff_drive_ns3_ros2` starts running, two things will be able to happen:
 
-* Traffic will flow between network namespaces by passing through the ns-3 Wifi network simultor.
-* When Gazebo starts, the location of the diff drive robot will be displayed and will also be set as the Wifi antenna location used for network namespace 1 (`nns1`).
+* The ns-3 part will engage to allow traffic to flow between network namespaces through the Wifi network simulator.
+* The ROS2 node part will:
+  * Listen to diff drive telemetry messages from Gazebo.
+  * Display the diff drive `x` location.
+  * Set the diff drive `x` location as the antenna location for the Wifi port associated with network namespace `nns1`.
 
 # Start Gazebo
 Start Gazebo with the diff drive demo world:
