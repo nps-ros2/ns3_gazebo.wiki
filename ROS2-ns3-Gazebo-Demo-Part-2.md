@@ -43,10 +43,6 @@ We will use the Differential Drive Demo robot packaged in `ros-crystal-gazebo-ro
         ros2 run tf2_ros tf2_echo chassis right_wheel
         ros2 run tf2_ros tf2_echo chassis left_wheel
 
-Add core tools:
-
-    sudo apt install ros-crystal-ros-core
-
 Please verify that your Gazebo installation works by starting Gazebo with the Differential Drive demo:
 
     gazebo --verbose /opt/ros/crystal/share/gazebo_plugins/worlds/gazebo_ros_diff_drive_demo.world
@@ -57,15 +53,15 @@ Try a differential drive robot Twist command at a command prompt to see that the
 
 Stop Gazebo.
 
-# Build the `diff_drive_ns3` Program
-The `diff_drive_ns3` program has two parts:
+# Build the `diff_drive_ns3_ros2` Program
+The `diff_drive_ns3_ros2` program has two parts:
 
 * The ns-3 part that runs the network simulator which passes Wifi traffic between network namespaces.
 * The ROS2 Node part that listens to odometry messages from the Diff Drive robot modeled in Gazebo and updates the ns-3 antenna location associated with network namespace `nns1`.
 
-Because both the ns-3 part and the ROS2 Node parts block, one part is run from a thread.  When exiting the `diff_drive_ns3` program, you will need to press Ctrl-C twice to exit both parts.
+Because both the ns-3 part and the ROS2 Node parts block, one part is run from a thread.  When exiting the `diff_drive_ns3_ros2` program, you will need to press Ctrl-C twice to exit both parts.
 
-Because ns-3 programs are natively built using the WAF build tool and ROS2 Nodes are natively built using the Colcon build tool, we use Colcon to build `diff_drive_ns3` and define global variables and hardcoded paths for reaching the ns-3 components that we installed when we installed ns-3 in Demo Part 1.  In other words, please add this to your `.initrc` file so that the ns-3 parts of `diff_drive_ns3` can build and so that the ns-3 parts of `diff_drive_ns3` can run:
+Because ns-3 programs are natively built using the WAF build tool and ROS2 Nodes are natively built using the Colcon build tool, we use Colcon to build `diff_drive_ns3_ros2` and define global variables and hardcoded paths for reaching the ns-3 components that we installed when we installed ns-3 in Demo Part 1.  In other words, please add this to your `.initrc` file so that the ns-3 parts of `diff_drive_ns3_ros2` can build and so that the ns-3 parts of `diff_drive_ns3_ros2` can run:
 
     # ns-3 compatibility
     export LD_LIBRARY_PATH=~/repos/ns-3-allinone/ns-3.29/build/lib:$LD_LIBRARY_PATH
@@ -73,21 +69,21 @@ Because ns-3 programs are natively built using the WAF build tool and ROS2 Nodes
 
 Start a new terminal so these ns-3 compatibility global variables are present in your command shell.
 
-Now Build the `diff_drive_ns3` program:
+Now Build the `diff_drive_ns3_ros2` program:
 
     cd ~/gits/ns3_gazebo/ns3_gazebo_ws
     colcon build
 
-# Run `diff_drive_ns3`
-Source your `ns3_gazebo_ws` workspace setup so you can launch the `diff_drive_ns3` program from ROS2.  You may want to put this in your `.bashrc` file, too:
+# Run `diff_drive_ns3_ros2`
+Source your `ns3_gazebo_ws` workspace setup so you can launch the `diff_drive_ns3_ros2` program from ROS2.  You may want to put this in your `.bashrc` file, too:
 
     source ~/gits/ns3_gazebo/ns3_gazebo_ws/install/setup.bash
 
-Start `diff_drive_ns3`:
+Start `diff_drive_ns3_ros2`:
 
-    ros2 run diff_drive_ns3 diff_drive_ns3
+    ros2 run diff_drive_ns3_ros2 diff_drive_ns3_ros2
 
-When `diff_drive_ns3` starts running, two things will happen:
+When `diff_drive_ns3_ros2` starts running, two things will happen:
 
 * Traffic will flow between network namespaces by passing through the ns-3 Wifi network simultor.
 * When Gazebo starts, the location of the diff drive robot will be displayed and will also be set as the Wifi antenna location used for network namespace 1 (`nns1`).
@@ -140,4 +136,4 @@ Move negative x continuous:
 
     ros2 topic pub /demo/cmd_demo geometry_msgs/Twist '{linear: {x: -1.0}}' -1
 
-Note: these publish operations are not always received by the Gazebo Physics engine.  You may need to repeat them to make them take hold.  You may observe the x location in the window running `diff_drive_ns3`.
+Note: these publish operations are not always received by the Gazebo Physics engine.  You may need to repeat them to make them take hold.  You may observe the x location in the window running `diff_drive_ns3_ros2`.
