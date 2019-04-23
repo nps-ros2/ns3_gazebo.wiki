@@ -127,7 +127,7 @@ Move the diff drive robot to move the antenna.
 * The antenna starting location of `nns1` is x=0,y=0,z=0.
 * The antenna location of `nns2` is x=5,y=0,z=0.
 * Moving the diff_drive robot moves the antenna location of `nns1`.
-* The listener in the talker/listener demo will begin to fail at about 20 meters separation.
+* The listener in the talker/listener demo will begin to fail at about 25 meters separation.
 
 Open a command window from which to publish Twist messages in order to move the diff_drive robot.
 
