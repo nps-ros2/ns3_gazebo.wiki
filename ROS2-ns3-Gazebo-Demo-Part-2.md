@@ -2,6 +2,8 @@ This demo requires setup performed in [[ROS2 ns3 Gazebo Demo Part 1]].
 
 In part 2 we install Gazebo and then run the Gazebo Differential Drive demo shown at http://gazebosim.org/tutorials?tut=ros2_installing&cat=connect_ros.  But here we use the differential drive robot to manipulate the antenna position of the talker robot in our talker/listener demo.  We will move the differential drive demo robot to observe that the listener begins to fail listening to the talker at a distance of about 20 meters.
 
+In this demo we use a robot which listens to Gazebo and updates the antenna position in ns-3.  In [[ROS2 ns3 Gazebo Demo Part 3]] we use a Gazebo plugin that updates the antenna position in ns-3 directly.
+
 # Setup
 Setup for part 2 includes the following installation:
 
@@ -140,3 +142,6 @@ Move negative x continuous:
     ros2 topic pub /demo/cmd_demo geometry_msgs/Twist '{linear: {x: -1.0}}' -1
 
 Note: these publish operations are not always received by the Gazebo Physics engine.  You may need to repeat them to make them take hold.  You may observe the x location in the window running `diff_drive_ns3_ros2`.
+
+# Next
+In [[ROS2 ns3 Gazebo Demo Part 3]] we use a Gazebo plugin that updates the antenna position in ns-3 directly rather than using a ROS2 Node that listens to Gazebo to update the antenna position.
