@@ -1,6 +1,6 @@
 This demo requires setup performed in [[ROS2 ns3 Gazebo Demo Part 1]].
 
-In part 2 we install Gazebo and then run the Gazebo Differential Drive demo shown at http://gazebosim.org/tutorials?tut=ros2_installing&cat=connect_ros.  But here we use the differential drive robot to manipulate the antenna position of the talker robot in our talker/listener demo.  We will move the differential drive demo to observe that the listener begins to fail listening to the talker at a distance of about 20 meters.
+In part 2 we install Gazebo and then run the Gazebo Differential Drive demo shown at http://gazebosim.org/tutorials?tut=ros2_installing&cat=connect_ros.  But here we use the differential drive robot to manipulate the antenna position of the talker robot in our talker/listener demo.  We will move the differential drive demo robot to observe that the listener begins to fail listening to the talker at a distance of about 20 meters.
 
 # Setup
 Setup for part 2 includes the following installation:
@@ -15,6 +15,8 @@ Once setup is complete we run the talker-listener demo over the Wifi emulator wh
 Install Gazebo 9 per http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install:
 
     curl -sSL http://get.gazebosim.org | sh
+
+Maybe type `sudo apt update; sudo apt upgrade` then retry if this fails.
 
 Open Gazebo to verify that it comes up:
 
@@ -59,7 +61,7 @@ Stop Gazebo.
 The `diff_drive_ns3` program has two parts:
 
 * The ns-3 part that runs the network simulator which passes Wifi traffic between network namespaces.
-* The ROS2 Node part that listens to odometry messages from the Diff Drive robot modeled in Gazebo and updates the ns-3 antenna location in network namespace `nns1`.
+* The ROS2 Node part that listens to odometry messages from the Diff Drive robot modeled in Gazebo and updates the ns-3 antenna location associated with network namespace `nns1`.
 
 Because both the ns-3 part and the ROS2 Node parts block, one part is run from a thread.  When exiting the `diff_drive_ns3` program, you will need to press Ctrl-C twice to exit both parts.
 
