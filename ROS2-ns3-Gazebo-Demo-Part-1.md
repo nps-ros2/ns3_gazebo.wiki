@@ -98,6 +98,10 @@ Note: When done, you may remove network namespaces and associated network settin
     cd ~/gits/ns3_gazebo/scripts
     sudo ./nns_setup.py teardown
 
+After teardown you may verify that the additional network setup and the network namespaces have been removed:
+
+    ip a
+    sudo ip netns list
 
 # Run the Talker Listener Demo
 Run the Talker Listener Demo using ns-3 and the namespaces.  Use Wireshark, if desired, to capture and inspect Network traffic.
