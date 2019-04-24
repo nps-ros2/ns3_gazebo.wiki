@@ -1,3 +1,5 @@
+**This demo is not ready.**
+
 Here in Part 3 we use a Gazebo plugin that updates the antenna position in ns-3 directly rather than having a ROS2 Node listen to Gazebo telemetry messages and update the antenna position in ns-3.
 
 The approach of starting a talker and listener and moving the diff drive robot will be the same but the ns-3 program will be quite different.  Here we create a Gazebo World plugin and embed our ns-3 program inside this plugin.  Gazebo world file `gazebo_ros_diff_drive_ns3_gazebo.world` will start our Gazebo World plugin.  This World file is identical to `gazebo_ros_diff_drive_demo.world` packaged with `ros-crystal-gazebo-ros-pkgs` except that it has been modified to additionally load our world plugin, `diff_drive_ns3_gazebo_world`.
