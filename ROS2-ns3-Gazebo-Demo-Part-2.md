@@ -7,11 +7,11 @@ In this demo we use a robot which listens to Gazebo and updates the antenna posi
 # Setup
 Setup for part 2 includes the following installation:
 
-* Gazebo 9
-* A ns-3 Wifi Emulator program modified to interact with Gazebo
-* More Global variables
+* Gazebo 9.
+* A ns-3 Wifi Emulator program modified to interact with a ROS2 Node that listens to diff drive telemetry messages from Gazebo.
+* Setting additional Global variables.
 
-Once setup is complete we run the talker-listener demo over the Wifi emulator while manipulating the antenna position of the talker by issuing ROS2 Twist commands to a differential drive robot modeled in Gazebo.
+Once setup is complete we run the talker-listener demo over the Wifi emulator while manipulating the antenna position of the talker by issuing ROS2 Twist commands to the differential drive robot being modeled in Gazebo.
 
 # Install Gazebo
 Install Gazebo 9 per http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install:
