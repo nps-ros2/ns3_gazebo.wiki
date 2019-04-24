@@ -49,7 +49,7 @@ Now Build the `diff_drive_ns3_gazebo` program:
     cmake ../
     make
 
-# About the Customm Diff Drive World
+# About the Custom Diff Drive World
 The `gazebo_ros_diff_drive_ns3_gazebo.world` is identical to `gazebo_ros_diff_drive_demo.world` packaged with `ros-crystal-gazebo-ros-pkgs` except that it has been modified to additionally load our world plugin, `diff_drive_ns3_gazebo_world`.  When Gazebo starts with this world, it will start ns-3.
 
 # Start Gazebo
