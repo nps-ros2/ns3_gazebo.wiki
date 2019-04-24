@@ -12,19 +12,9 @@ Setup for part 2 includes the following installation:
 As with Part 2, once setup is complete we run the talker-listener demo over the Wifi emulator while manipulating the antenna position of the talker by issuing ROS2 Twist commands to the differential drive robot being modeled in Gazebo.
 
 # Install Gazebo
-Install Gazebo 9 per http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install:
+Install Gazebo 9 as described in [[ROS2 ns3 Gazebo Demo Part 2]].
 
-    curl -sSL http://get.gazebosim.org | sh
-
-Maybe type `sudo apt update; sudo apt upgrade` then retry if this fails.
-
-Open Gazebo to verify that it comes up:
-
-    gazebo
-
-We will be interfacing with Gazebo directly using a World plugin.  Gazebo will not be interfacing with ROS2.  Regardless, install `ros-crystal-gazebo-ros-pkgs` in order to get the diff drive model plugin `libgazebo_ros_diff_drive.so`:
-
-    sudo apt install ros-crystal-gazebo-ros-pkgs
+We will be interfacing with Gazebo directly using a World plugin and Gazebo will not be interfacing with ROS2.  Regardless, we still install `ros-crystal-gazebo-ros-pkgs` in order to get the diff drive model plugin `libgazebo_ros_diff_drive.so`.
 
 # Build the `diff_drive_ns3_gazebo` Program
 The `diff_drive_ns3_gazebo` program has two parts:
