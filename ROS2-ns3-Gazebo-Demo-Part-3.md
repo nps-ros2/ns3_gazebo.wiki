@@ -66,41 +66,8 @@ If you like, you may prefer to start the diff drive demo world without the GUI:
     gzserver --verbose gazebo_ros_diff_drive_ns3_gazebo.world
 
 # Start the Talker Listener Demo
-Start the Talker Listener Demo, if not still running from Part 1:
-
-Open a window and start a bash process that uses network namespace `nns1`:
-
-    sudo ip netns exec nns1 /bin/bash
-
-and start a talker
-
-    ros2 run demo_nodes_cpp talker
-
-Open a window for another network namespace:
-
-    sudo ip netns exec nns2 /bin/bash
-
-and start a listener
-
-    ros2 run demo_nodes_cpp listener
+Start the talker listener demo as described in [[ROS2 ns3 Gazebo Demo Part 2]].
 
 # Move the diff drive robot
-Move the diff drive robot to move the antenna.
-
-* The antenna starting location of `nns1` is x=0,y=0,z=0.
-* The antenna location of `nns2` is x=5,y=0,z=0.
-* Moving the diff_drive robot moves the antenna location of `nns1`.
-* The listener in the talker/listener demo will begin to fail at about 25 meters separation.
-
-Open a command window from which to publish Twist messages in order to move the diff_drive robot.
-
-Move positive x continuous:
-
-    ros2 topic pub /demo/cmd_demo geometry_msgs/Twist '{linear: {x: 1.0}}' -1
-
-Move negative x continuous:
-
-    ros2 topic pub /demo/cmd_demo geometry_msgs/Twist '{linear: {x: -1.0}}' -1
-
-Note: these publish operations are not always received by the Gazebo Physics engine.  You may need to repeat them to make them take hold.  You may observe the x location in the window running `diff_drive_ns3_ros2`.
+Move the diff drive robot to move the antenna as described in [[ROS2 ns3 Gazebo Demo Part 2]].
 
