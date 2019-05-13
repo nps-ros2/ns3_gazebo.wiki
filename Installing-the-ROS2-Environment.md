@@ -59,10 +59,10 @@ You may disable Security by changing `export ROS_SECURITY_ENABLE=true` to `expor
 # Verify your Installation
 Verify your installation by running the talker-listener demo:
 
-Open a window and start a talker:
+Open a command window and start a talker:
 
     ros2 run demo_nodes_cpp talker
 
-Open a window and start a listener:
+Open a command window and start a listener:
 
     ros2 run demo_nodes_cpp listener
