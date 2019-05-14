@@ -15,6 +15,18 @@ In [[Installing the ROS2 Environment]] we generated security policy using defaul
 
   These permissions enforce access control by additionally requiring that the `talker` and `listener` nodes only publish and subscribe to the topic named `chatter`.
 
+* Before going further, you might want to verify that the default security settings encrypt but do not enforce access control.
+
+  In one terminal type:
+
+      ros2 run demo_nodes_cpp talker chatter:=alternate_chatter
+
+  and in another terminal type:
+
+      ros2 run demo_nodes_py listener chatter:=alternate_chatter
+
+  Observe the listener working and, if desired, observe encrypted packets using Wireshark.
+
 * Change your security settings in your `.bashrc` file to point to your alternate policy keys to this:
 
       # Security
@@ -25,7 +37,7 @@ In [[Installing the ROS2 Environment]] we generated security policy using defaul
 
   and restart your command windows so that they use the new security settings.
 
-* Start the talker and listener using the `chatter` topic name:
+* Verify that Start the talker and listener using the `chatter` topic name:
 
   In one terminal type:
 
@@ -34,3 +46,18 @@ In [[Installing the ROS2 Environment]] we generated security policy using defaul
   and in another terminal type:
 
       ros2 run demo_nodes_py listener
+
+* Verify that an alternate topic name is disallowed using `alternate_chatter`:
+
+  In a terminal type:
+
+      ros2 run demo_nodes_cpp talker chatter:=alternate_chatter
+
+  and observe that the talker will fail to start because topic `alternate_chatter` is not allowed.
+
+  Type:
+
+      ros2 run demo_nodes_py listener chatter:=alternate_chatter
+
+  and observe that the listener will also fail to start because topic `alternate_chatter` is not allowed.
+
