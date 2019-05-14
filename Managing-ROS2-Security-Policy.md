@@ -1,5 +1,7 @@
 In [[Installing the ROS2 Environment]] we generated security policy using default security keys.  Here we generate keys that use a different security policy by running `ros2 security create_permission` and providing our specific permission yaml file settings.  These steps are adapted from https://github.com/ros2/sros2/blob/master/SROS2_Linux.md#access-control.  These steps require the ROS2 environment be set up per [[Installing the ROS2 Environment]].
 
+Specifically, the default security policy provides encryption and authentication between nodes.  The alternate security policy defined here additionally enforces access control.
+
 * Create `alternate_policy_keys` next to the previously created `demo_keys` under `~/sros2_demo`:
 
       cd ~/sros2_demo
