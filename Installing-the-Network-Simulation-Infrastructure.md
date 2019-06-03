@@ -1,23 +1,37 @@
 # Motivation
 It is not practical to test robot autonomy logic and Wifi performance using real robots because it is expensive to test with real robots and real robots can get damaged during autonomy logic failure or network communication failure.
 
-Here are the components involved, along with some common problems:
+Here are the components involved, along with their associated problems:
 
 * Robot autonomy logic - logic may fail
 * Physical robot and enviornment - costly
-* Wifi network communication - channel may get congested or robot may move out of range
+* Wifi network communication - channel may get congested, robot may move out of range
 
-Here is an illustration showing these components connected by Wifi:
+Here is an illustration showing these components:
 
 ![Real robots](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/real.png)
 
-Instead, we simulate everything on one computer:
+Instead of using real robots, we simulate everything on one computer:
 
-* Robot autonomy, which runs in separate network namespaces.
-* Robot physics:
-  * Simulated via the Gazebo robot simulation engine
-  * Driven by a ns-3 mobility model.
-* Wifi network communication via the ns-3 Network Simulator.
+* Robot autonomy logic
+* Simulated robot physics motion
+* Simulated Wifi network communication
+
+We offer two simulation approaches:
+
+* No robot autonomy:
+  * Motion is controlled by the ns-3 2D random walk mobility model
+  * Wifi is simulated using ns-3
+
+* Robot autonomy
+  * Motion is controlled using the Gazebo physics engine
+  * Wifi is simulated using ns-3
+
+**No robot autonomy:**
+In this approach, ns-3 manages motion control and Wifi:
+
+![Simulated motion](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/simulated_motion.png)
+
 
 Here is an illustration of this simulation where the robot physics is modeled using the Gazebo robot simulation engine:
 
@@ -30,6 +44,12 @@ Where:
 * **Physics** for controlling robot mobility:
   * The ns-3 mobility model (no mobility autonomy)
   * The Gazebo physics engine ( mobility autonomy)
+
+
+  * Simulated via the Gazebo robot simulation engine
+  * Driven by a ns-3 mobility model.
+
+
 * **Wifi** provided by the ns-3 Network Simulator enables simulated Wifi traffic between robot autonomy components running within network namespaces.
 
 Here are the data flows between these components:
