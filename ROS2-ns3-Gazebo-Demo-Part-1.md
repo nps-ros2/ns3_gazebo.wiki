@@ -47,7 +47,7 @@ Where:
 Setup for this demo includes the following installation:
 
 * The ROS2 environment, see [[Installing the ROS2 Environment]]
-* The ns-3 (ns-3.29) Network Simulator
+* The ns-3 (ns-3.29) Network Simulator, see [[Installing ns-3]]
 * The ns-3 Wifi Emulator Program
 * Network Namespaces and their network setup
 * Global Variables
@@ -58,23 +58,7 @@ Once setup is complete we run the talker-listener demo between separate network 
 Install the ROS2 environment, see [[Installing the ROS2 Environment]].
 
 # Install ns-3
-Download ns-3.29 into `~/repos` using Mercurial (hg).
-We will use the ns-3 Network Simulator to simulate Wifi communication between robots:
-
-    sudo apt-get install mercurial
-    mkdir ~/repos
-    cd ~/repos
-    hg clone http://code.nsnam.org/ns-3-allinone
-    cd ns-3-allinone
-    ./download.py -n ns-3.29
-
-Fix ns-3.29 sudo bug: In file `~/repos/ns-3-allinone/ns-3.29/wscript` change line `program.create_task("SuidBuild")` to `program.create_task("SuidBuild_task")`.
-
-Using the ns-3 `waf` build tool configure and build ns-3 from source:
-
-    cd ~/repos/ns-3-allinone/ns-3.29
-    ./waf configure --enable-sudo
-    ./waf build
+Install the ns-3 network simulator, see [[Installing ns-3]].
 
 # Build the ns-3 Wifi Eemulator Program
 Copy `nns_ns3_wifi` Wifi emulator program from the repository to the ns-3 `scratch/` path, then build it.  This program will simulate the Wifi network between robot nodes:
