@@ -17,6 +17,7 @@ Instead of using real robots, we simulate everything on one computer:
 * Simulated robot physics motion
 * Simulated Wifi network communication
 
+# Simulation
 We offer two simulation approaches:
 
 * No robot autonomy:
@@ -27,36 +28,29 @@ We offer two simulation approaches:
   * Motion is controlled using the Gazebo physics engine
   * Wifi is simulated using ns-3
 
-**No robot autonomy:**
+In both cases:
+
+* A **ns-3 application** runs to provide Wifi network simulation.
+* **Network Namespaces (nns)** provide network separation so that ROS2 messages communicate across simulated Wifi.
+
+## No Robot Autonomy
 In this approach, ns-3 manages motion control and Wifi:
 
 ![Simulated motion](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/simulated_motion.png)
 
+## Robot Autonomy
+In this approach:
+
+* **Autonomy** logic runs within isolated Network Namespaces.  Robot communication between network namespace domains will have their Wifi communication (latency, loss, etc) modeled based on antenna location modeled by Gazebo physics.  This works because Gazebo forwards antenna locations to the ns-3 Network Simulator for positional antenna modeling.
+* **Physics** for controlling robot mobility is managed in the Gazebo physics engine.
 
 Here is an illustration of this simulation where the robot physics is modeled using the Gazebo robot simulation engine:
 
-![Simulated robots](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/simulated.png)
-
-Where:
-
-* **Network Namespaces (nns)** provide network separation within one system so that ROS2 messages and services pass between robot autonomy components using simulated Wifi.
-* **Autonomy** logic runs within isolated Network Namespaces.  Robot communication between network namespace domains will have their Wifi communication (latency, loss, etc) modeled based on antenna location modeled by Gazebo physics.  This works because Gazebo forwards antenna locations to the ns-3 Network Simulator for positional antenna modeling.
-* **Physics** for controlling robot mobility:
-  * The ns-3 mobility model (no mobility autonomy)
-  * The Gazebo physics engine ( mobility autonomy)
-
-
-  * Simulated via the Gazebo robot simulation engine
-  * Driven by a ns-3 mobility model.
-
-
-* **Wifi** provided by the ns-3 Network Simulator enables simulated Wifi traffic between robot autonomy components running within network namespaces.
-
-Here are the data flows between these components:
+In this approach mobility is modeled within Gazebo and is controlled by robot autonomy:
 
 ![Flows between components](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/simulated_flows.png)
 
-Where:
+There are several data flow paths:
 
 * (1) shows data flowing between robot autonomy components through the simulated Wifi network.
 * (2) shows the direct link between a robot's autonomy and its physics component within Gazebo.
@@ -75,33 +69,6 @@ Once setup is complete we run the talker-listener demo between separate network 
 
 # Install the ROS2 environment
 Install the ROS2 environment, see [[Installing the ROS2 Environment]].
-
-# Install ns-3
-Download ns-3.29 into `~/repos` using Mercurial (hg).
-We will use the ns-3 Network Simulator to simulate Wifi communication between robots:
-
-    sudo apt-get install mercurial
-    mkdir ~/repos
-    cd ~/repos
-    hg clone http://code.nsnam.org/ns-3-allinone
-    cd ns-3-allinone
-    ./download.py -n ns-3.29
-
-Fix ns-3.29 sudo bug: In file `~/repos/ns-3-allinone/ns-3.29/wscript` change line `program.create_task("SuidBuild")` to `program.create_task("SuidBuild_task")`.
-
-Using the ns-3 `waf` build tool configure and build ns-3 from source:
-
-    cd ~/repos/ns-3-allinone/ns-3.29
-    ./waf configure --enable-sudo
-    ./waf build
-
-# Build the ns-3 Wifi Eemulator Program
-Copy `nns_ns3_wifi` Wifi emulator program from the repository to the ns-3 `scratch/` path, then build it.  This program will simulate the Wifi network between robot nodes:
-
-    cd ~/repos/ns-3-allinone/ns-3.29
-    mkdir scratch
-    cp ~/gits/ns3_gazebo/src/nns_ns3_wifi.cc scratch
-    ./waf build
 
 # Install Network Namespaces and Network Topology
 Install network namespaces and connect the network:
@@ -127,3 +94,23 @@ After teardown you may verify that the additional network setup and the network 
 
     ip a
     sudo ip netns list
+
+# Install ns-3
+Download ns-3.29 into `~/repos` using Mercurial (hg).
+We will use the ns-3 Network Simulator to simulate Wifi communication between robots:
+
+    sudo apt-get install mercurial
+    mkdir ~/repos
+    cd ~/repos
+    hg clone http://code.nsnam.org/ns-3-allinone
+    cd ns-3-allinone
+    ./download.py -n ns-3.29
+
+Fix ns-3.29 sudo bug: In file `~/repos/ns-3-allinone/ns-3.29/wscript` change line `program.create_task("SuidBuild")` to `program.create_task("SuidBuild_task")`.
+
+Using the ns-3 `waf` build tool configure and build ns-3 from source:
+
+    cd ~/repos/ns-3-allinone/ns-3.29
+    ./waf configure --enable-sudo
+    ./waf build
+
