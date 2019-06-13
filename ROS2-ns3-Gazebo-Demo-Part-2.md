@@ -63,7 +63,7 @@ The `diff_drive_ns3_ros2` program has two parts:
 
 Because both the ns-3 part and the ROS2 Node parts block, one part is run from a thread.  When exiting the `diff_drive_ns3_ros2` program, you will need to press Ctrl-C twice to exit both parts.
 
-ns-3 programs are natively built and run using the WAF build tool.  ROS2 executables are natively built using the Colcon build tool and run using the ROS2 run tool.  We chose to build the `diff_drive_ns3_ros2` program the ROS2 way.  As a result, we must define global variables so that our program can find the ns-3 components that were installed in [[ROS2 ns3 Gazebo Demo Part 1]].  Please add this to your `.initrc` file so that the ns-3 parts of `diff_drive_ns3_ros2` can build and so that the ns-3 parts of `diff_drive_ns3_ros2` can run:
+ns-3 programs are natively built and run using the WAF build tool.  ROS2 executables are natively built using the Colcon build tool and run using the ROS2 run tool.  We chose to build the `diff_drive_ns3_ros2` program the ROS2 way.  As a result, we must define global variables so that our program can find the ns-3 components that were installed in [[ROS2 ns3 Gazebo Demo Part 1]].  Please add this to your `.bashrc` file so that the ns-3 parts of `diff_drive_ns3_ros2` can build and so that the ns-3 parts of `diff_drive_ns3_ros2` can run:
 
     # ns-3 compatibility
     export LD_LIBRARY_PATH=~/repos/ns-3-allinone/ns-3.29/build/lib:$LD_LIBRARY_PATH
