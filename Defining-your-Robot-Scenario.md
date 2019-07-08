@@ -11,8 +11,8 @@ It might look like this:
     R1,odometry,10,500,keep_last,0,reliable,volatile
     R1,image,10,2500,keep_last,0,reliable,volatile
     ,,,,,,,
-    R2-30,odometry,10,500,keep_last,0,reliable,volatile
-    R2-30,image,10,2500,keep_last,0,reliable,volatile
+    R2-29,odometry,10,500,keep_last,0,reliable,volatile
+    R2-29,image,10,2500,keep_last,0,reliable,volatile
     ,,,,,,,
     ,,,,,,,
     Subscribe,,,,,,,
