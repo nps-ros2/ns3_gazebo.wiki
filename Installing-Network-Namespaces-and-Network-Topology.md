@@ -11,20 +11,19 @@ Here is the default setup, with five network namespaces and Wifi ports:
 
 ![nns_wifi_only](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_wifi_only.png)
 
+It is invoked by typing:
+
+    cd ~/gits/ns3_gazebo/scripts
+    sudo ./nns_setup.py setup
+
 Here is a setup with two network namespaces, Wifi ports, and connections to the Host.  In this setup, the host connections are used to communicate with Gazebo.  In the future we may drop the `--include_direct` option in preference to communicating to the host through Unix Pipes because of the network communication burden.
 
 ![nns_simple with direct](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_simple.png)
 
-:
+It is invoked by typing:
 
     cd ~/gits/ns3_gazebo/scripts
-    sudo ./nns_setup.py --suppress_direct setup
-
-Here is the resulting network namespace and network topology with wifi network devices set up:
-
-![nns_wifi_only](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_wifi_only.png)
-
-![nns_wifi_only](uploads/2a2a1699fc96c6cd1c596041d29e5156/nns_wifi_only.png)
+    sudo ./nns_setup.py setup --count 2 --include_direct
 
 Notes:
 
@@ -33,7 +32,8 @@ Notes:
       sudo ip netns list
       ip a
 
-* You can remove your configuration by restarting your system or by typing:
+* You can remove your configuration by restarting your system or by typing `teardown` instead of `setup, for example:
 
       cd ~/gits/ns3_gazebo/scripts
-      sudo ./nns_setup.py --suppress_direct teardown
+      sudo ./nns_setup.py teardown
+
