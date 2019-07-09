@@ -1,4 +1,4 @@
-Define the communication flows for your robot scenario using a spreadsheet.  Later, you will export this spreadsheet to CSV format so that your robots can read it when they start up.
+Define the communication flows for your robot scenario using a spreadsheet.  When prepared, export this spreadsheet to CSV format so that your robots can read it when they start up.
 
 For example here is the spreadsheet is used in the demo:
 
