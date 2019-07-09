@@ -24,7 +24,7 @@ where:
 
 * Rows under `Publish` define publishers.  `node.create_publisher` will be called to instantiate each publisher.
 * Rows under `Subscribe` define subscriptions.  `node.create_publisher` will be called to instantiate each subscription.
-* Column `Node` identifies the robot node name, one of `GS`, `R1`, `R2`, `R3`, etc.  The number of `GS` and `R*` nodes is set using the `COUNT` parameter you provide when running setup scripts.  Note that you may provide an inclusive range for robots, for example `R2-R29` for 28 robots from `R2` to `R31`.
+* Column `Node` identifies the robot node name, one of `GS`, `R1`, `R2`, `R3`, etc.  The number of `GS` and `R*` nodes is set using the `COUNT` parameter you provide when running setup scripts.  Note that you may provide an inclusive range for robots, for example `R2-R29` for 28 robots from `R2` to `R29`.
 * Column `Subscription` is the name of the subscription.
 * Publisher column `Frequency` is the publication frequency, in Hz.
 * Publisher column `Size` is the "payload" size.  The actual size may be twenty bytes larger.
