@@ -1,10 +1,12 @@
 Define the communication flows for your robot scenario using a spreadsheet.  When prepared, export this spreadsheet to CSV format so that your robots can read it when they start up.
 
-For example here is the spreadsheet used in the demo:
+It defines publications and subscriptions for various nodes and one ground station along with their rate of transmit, size, and QoS settings.
+
+Here is the spreadsheet used in the demo:
 
 [example1.csv](https://github.com/nps-ros2/ns3_gazebo/blob/master/ns3_testbed/csv_setup/example1.csv)
 
-It might look like this:
+It looks like this:
 
     Publish,,,,,,,
     Node,Subscription,Frequency,Size,History,Depth,Reliability,Durability
@@ -24,7 +26,7 @@ where:
 
 * Rows under `Publish` define publishers.  `node.create_publisher` will be called to instantiate each publisher.
 * Rows under `Subscribe` define subscriptions.  `node.create_publisher` will be called to instantiate each subscription.
-* Column `Node` identifies the robot node name, one of `GS`, `R1`, `R2`, `R3`, etc.  The number of `GS` and `R*` nodes is set using the `COUNT` parameter you provide when running setup scripts.  Note that you may provide an inclusive range for robots, for example `R2-R29` for 28 robots from `R2` to `R29`.
+* Column `Node` identifies the robot node name, one of `GS`, `R1`, `R2`, `R3`, etc.  The number of `GS` and `R*` nodes is set using the count parameter you provide when running setup scripts.  Note that you may provide an inclusive range for robots, for example `R2-R29` for 28 robots from `R2` to `R29`.
 * Column `Subscription` is the name of the subscription.
 * Publisher column `Frequency` is the publication frequency, in Hz.
 * Publisher column `Size` is the "payload" size.  The actual size may be twenty bytes larger.
