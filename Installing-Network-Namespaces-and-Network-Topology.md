@@ -59,7 +59,7 @@ Here we show the commands for the first two network namespaces.
     ip netns exec nns2 ip link set dev lo up
 
 ### Wifi Network
-Setup for nns1 (GS):
+Setup for nns1:
 
     ip link add wifi_veth1 type veth peer name wifi_vethb1
     ip address add 10.0.0.2/9 dev wifi_vethb1
@@ -76,7 +76,7 @@ Setup for nns1 (GS):
     ip link set wifi_tap1 up
     ip link set wifi_tap1 master wifi_br1
 
-Setup for nns2 (R)
+Setup for nns2:
 
     ip link add wifi_veth2 type veth peer name wifi_vethb2
     ip address add 10.0.0.5/9 dev wifi_vethb2
