@@ -46,8 +46,6 @@ Script `nns_setup.py` installs several configurations:
 * Wifi network
 * Direct (optional, may be discontinued)
 
-Here we show the commands for the first two network namespaces.
-
 Here is the setup diagram:
 
 ![nns detail](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_wifi_detail.png)
