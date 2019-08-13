@@ -48,6 +48,10 @@ Script `nns_setup.py` installs several configurations:
 
 Here we show the commands for the first two network namespaces.
 
+Here is the setup diagram:
+
+![nns detail](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_wifi_detail.png)
+
 ### nns
 
     ip netns add nns1
