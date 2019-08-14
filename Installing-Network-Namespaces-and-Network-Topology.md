@@ -115,7 +115,7 @@ Some links:
 * About implementing 802.11ah for ns-3: https://www.researchgate.net/publication/301328811_Implementation_and_validation_of_an_IEEE_80211ah_module_for_NS-3#pf5
 * Generate ca_cert ca.pem certificate: https://github.com/sensepost/hostapd-mana/wiki/Creating-PSK-or-EAP-Networks
 
-Create `hostapd.conf` file, ref http://sources.buildroot.org/iwd/git/doc/8021x-wired-testing.txt:
+Create `hostapd.conf` file for each virtual Ethernet device, ref http://sources.buildroot.org/iwd/git/doc/8021x-wired-testing.txt:
 
     interface=veth0
     driver=wired
@@ -126,10 +126,44 @@ Create `hostapd.conf` file, ref http://sources.buildroot.org/iwd/git/doc/8021x-w
     ca_cert=newcertca.crt # replace with your CA certificate path
     server_cert=newcertca.crt # replace with your server certificate path (here I use the same as for the CA for simplicity)
 
+This needs files `hostapd.eap_user` and `newcertca.crt`.
+
+Create `hostapd.eap_user`, ref. http://sources.buildroot.org/iwd/git/doc/8021x-wired-testing.txt.  Put in this or equivalent:
+
+    # Phase 1 users
+    *	PEAP
+    # Phase 2
+    "test"	MSCHAPV2	"password"	[2]
+
 Create `newcertca.crt`, ref. https://github.com/sensepost/hostapd-mana/wiki/Creating-PSK-or-EAP-Networks:
 
     openssl genrsa -out server.key 2048
     openssl req -new -sha256 -key server.key -out csr.csr
     openssl req -x509 -sha256 -days 365 -key server.key -in csr.csr -out server.pem
     ln -s server.pem newcertca.crt
+
+Run this from your nns window or use sudo and configure veth before moving it to nns.  From nns window:
+
+    hostapd hostapd_for_this_nns.conf
+
+Now for `wpa_supplicant`, ref. http://sources.buildroot.org/iwd/git/doc/8021x-wired-testing.txt:
+
+Create `wpa_supplicant.conf` configuration file:
+
+    ap_scan=0
+    fast_reauth=1
+    network={
+        ssid=""
+        scan_ssid=0
+        key_mgmt=IEEE8021X
+        eap=PEAP
+        phase2="auth=MSCHAPV2"
+        identity="test"
+        password="password"
+        ca_cert="newcertca.crt" # replace with your CA certificate path
+    }
+
+Run `wpa_supplicant` from nns:
+
+    wpa_supplicant -i <veth1> -c <nns_specific_wpa_supplicant.conf
 
