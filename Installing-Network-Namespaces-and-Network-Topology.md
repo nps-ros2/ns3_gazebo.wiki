@@ -130,6 +130,7 @@ Create `hostapd.conf` file for each virtual Ethernet device, ref http://sources.
 `hostapd_nns1.conf`:
 
     interface=wifi_veth1
+    ssid=wifi-default
     driver=wired
     ieee8021x=1
     use_pae_group_addr=1
@@ -141,6 +142,7 @@ Create `hostapd.conf` file for each virtual Ethernet device, ref http://sources.
 `hostapd_nns2.conf`:
 
     interface=wifi_veth2
+    ssid=wifi-default
     driver=wired
     ieee8021x=1
     use_pae_group_addr=1
@@ -187,7 +189,7 @@ Create `wpa_supplicant.conf` configuration file:
     ap_scan=0
     fast_reauth=1
     network={
-        ssid=""
+        ssid="wifi-default"
         scan_ssid=0
         key_mgmt=IEEE8021X
         eap=PEAP
