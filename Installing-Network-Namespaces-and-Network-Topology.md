@@ -109,6 +109,7 @@ Tool `hostapd` is not installed by default, so install it:
 Some links:
 
 * ns-3 Wifi AP state machine API, `ns3::ApWifiMac`, https://www.nsnam.org/doxygen/classns3_1_1_ap_wifi_mac.html, Wifi MAC high Sta API, `ns3::StaWifiMac`, https://www.nsnam.org/doxygen/classns3_1_1_sta_wifi_mac.html, 802.11 SSID information element, `ns3::Ssid`, https://www.nsnam.org/doxygen/classns3_1_1_ssid.html#details.
+* ns-3 `WifiNetDevice` documentation: https://www.nsnam.org/reviews/2016/socis-final/wifi-user.html, https://www.nsnam.org/reviews/2016/socis-final/wifi-user.html.
 * wpa_supplicant: https://wiki.archlinux.org/index.php/WPA_supplicant
 * hostapd.conf template: http://web.mit.edu/freebsd/head/contrib/wpa/hostapd/hostapd.conf
 * Wireless netrowk configuration: https://wiki.archlinux.org/index.php/Wireless_network_configuration#Get_the_name_of_the_interface
