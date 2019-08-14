@@ -170,13 +170,13 @@ Run this from your nns window or use sudo and configure veth before moving it to
 nns1:
 
     cd ~/gits/ns3_gazebo/ns3_testbed2/config
-    sudo ip netns exec nns1 /bin/bash
+    ip netns exec nns1 /bin/bash
     hostapd hostapd_nns1.conf
 
 nns2:
 
     cd ~/gits/ns3_gazebo/ns3_testbed2/config
-    sudo ip netns exec nns2 /bin/bash
+    ip netns exec nns2 /bin/bash
     hostapd hostapd_nns2.conf
 
 
