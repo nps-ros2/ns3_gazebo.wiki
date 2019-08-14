@@ -96,7 +96,7 @@ Setup for nns2:
     ip link set wifi_tap2 master wifi_br2
 
 ## Wifi Infrastructure Mode
-Above we created Wifi virtual Ethernet devices.  To use Wifi Infrastructure mode we must configure these virtual Ethernet devices to provide 802.1x Wifi Infrastructure support.  This support applies to the virtual Ethernet devices inside the network namespaces.  This support does not directly relate to the ns-3 Tap devices that these virtual Ethernet devices connect to.  Although configuring the virtual devices inside our network namespaces is not part of ns-3, MAC configurations for these virtual Ethernet devices and for ns-3 should match.
+Above we created Wifi virtual Ethernet devices.  To use Wifi Infrastructure mode we must configure these virtual Ethernet devices to provide 802.1x Wifi Infrastructure support (wireless LAN services).  This support applies to the virtual Ethernet devices inside the network namespaces.  This support does not directly relate to the ns-3 Tap devices that these virtual Ethernet devices connect to.  Although configuring the virtual devices inside our network namespaces is not part of ns-3, MAC configurations for these virtual Ethernet devices and for ns-3 should match.
 
 Here we describe configuring two virtual Ethernet devices for Wifi Infrastructure mode: `wifi_veth1` as the Access Point (AP) and `wifi_veth2` as a station (Sta).
 
@@ -106,4 +106,30 @@ Tool `hostapd` is not installed by default, so install it:
 
     sudo apt install hostapd
 
+Some links:
+
+* wpa_supplicant: https://wiki.archlinux.org/index.php/WPA_supplicant
+* hostapd.conf template: http://web.mit.edu/freebsd/head/contrib/wpa/hostapd/hostapd.conf
+* Wireless netrowk configuration: https://wiki.archlinux.org/index.php/Wireless_network_configuration#Get_the_name_of_the_interface
+* Configuring veth: http://sources.buildroot.org/iwd/git/doc/8021x-wired-testing.txt
+* About implementing 802.11ah for ns-3: https://www.researchgate.net/publication/301328811_Implementation_and_validation_of_an_IEEE_80211ah_module_for_NS-3#pf5
+* Generate ca_cert ca.pem certificate: https://github.com/sensepost/hostapd-mana/wiki/Creating-PSK-or-EAP-Networks
+
+Create `hostapd.conf` file, ref http://sources.buildroot.org/iwd/git/doc/8021x-wired-testing.txt:
+
+    interface=veth0
+    driver=wired
+    ieee8021x=1
+    use_pae_group_addr=1
+    eap_server=1
+    eap_user_file=hostapd.eap_user # replace with the right path
+    ca_cert=newcertca.crt # replace with your CA certificate path
+    server_cert=newcertca.crt # replace with your server certificate path (here I use the same as for the CA for simplicity)
+
+Create `newcertca.crt`, ref. https://github.com/sensepost/hostapd-mana/wiki/Creating-PSK-or-EAP-Networks:
+
+    openssl genrsa -out server.key 2048
+    openssl req -new -sha256 -key server.key -out csr.csr
+    openssl req -x509 -sha256 -days 365 -key server.key -in csr.csr -out server.pem
+    ln -s server.pem newcertca.crt
 
