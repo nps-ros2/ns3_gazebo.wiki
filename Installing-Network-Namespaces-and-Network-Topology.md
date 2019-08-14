@@ -96,7 +96,12 @@ Setup for nns2:
     ip link set wifi_tap2 master wifi_br2
 
 ## Wifi Infrastructure Mode
-Above we created Wifi virtual Ethernet devices.  To use Wifi Infrastructure mode we must configure these virtual Ethernet devices to provide 802.1x Wifi Infrastructure support (wireless LAN services).  This support applies to the virtual Ethernet devices inside the network namespaces.  This support does not directly relate to the ns-3 Tap devices that these virtual Ethernet devices connect to.  Although configuring the virtual devices inside our network namespaces is not part of ns-3, MAC configurations for these virtual Ethernet devices and for ns-3 should match.
+Unlike ad hoc mode, Infrastructure mode does not `ping`:
+
+* GS attempts to ping Sta: destination host unreachable.
+* STA attempts to ping GS: ping request hangs.
+
+Examples in ns-3 place packets directly onto the WifiNetDevice.  Maybe device configuration above ns-3 is required.    Below we attempt this configuration by configuring the virtual Ethernet devices inside the network namespaces.  These devices are above the Tap devices.
 
 Here we describe configuring two virtual Ethernet devices for Wifi Infrastructure mode: `wifi_veth1` as the Access Point (AP) and `wifi_veth2` as a station (Sta).
 
@@ -110,6 +115,7 @@ Some links:
 
 * ns-3 Wifi AP state machine API, `ns3::ApWifiMac`, https://www.nsnam.org/doxygen/classns3_1_1_ap_wifi_mac.html, Wifi MAC high Sta API, `ns3::StaWifiMac`, https://www.nsnam.org/doxygen/classns3_1_1_sta_wifi_mac.html, 802.11 SSID information element, `ns3::Ssid`, https://www.nsnam.org/doxygen/classns3_1_1_ssid.html#details.
 * ns-3 `WifiNetDevice` documentation: https://www.nsnam.org/reviews/2016/socis-final/wifi-user.html, https://www.nsnam.org/reviews/2016/socis-final/wifi-user.html.
+* Wifi source code examples, ns3's `/examples/wireless/` directory.
 * wpa_supplicant: https://wiki.archlinux.org/index.php/WPA_supplicant
 * hostapd.conf template: http://web.mit.edu/freebsd/head/contrib/wpa/hostapd/hostapd.conf
 * Wireless netrowk configuration: https://wiki.archlinux.org/index.php/Wireless_network_configuration#Get_the_name_of_the_interface
