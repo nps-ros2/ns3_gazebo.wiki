@@ -38,7 +38,7 @@ Notes:
       sudo ./nns_setup.py teardown
 
 # Technical Details
-## Setup
+## nns and Network Setup
 Script `nns_setup.py` installs several configurations:
 
 * Network namespaces (nns)
@@ -95,5 +95,15 @@ Setup for nns2:
     ip link set wifi_tap2 up
     ip link set wifi_tap2 master wifi_br2
 
+## Wifi Infrastructure Mode
+Above we created Wifi virtual Ethernet devices.  To use Wifi Infrastructure mode we must configure these virtual Ethernet devices to provide 802.1x Wifi Infrastructure support.  This support applies to the virtual Ethernet devices inside the network namespaces.  This support does not directly relate to the ns-3 Tap devices that these virtual Ethernet devices connect to.  Although configuring the virtual devices inside our network namespaces is not part of ns-3, MAC configurations for these virtual Ethernet devices and for ns-3 should match.
 
-    
+Here we describe configuring two virtual Ethernet devices for Wifi Infrastructure mode: `wifi_veth1` as the Access Point (AP) and `wifi_veth2` as a station (Sta).
+
+Configuration consists of creating several configuration files and running tools `hostapd` and `wpa_supplicant` giving configuration files as parameters.
+
+Tool `hostapd` is not installed by default, so install it:
+
+    sudo apt install hostapd
+
+
