@@ -123,18 +123,33 @@ Some links:
 * About implementing 802.11ah for ns-3: https://www.researchgate.net/publication/301328811_Implementation_and_validation_of_an_IEEE_80211ah_module_for_NS-3#pf5
 * Generate ca_cert ca.pem certificate: https://github.com/sensepost/hostapd-mana/wiki/Creating-PSK-or-EAP-Networks
 
-Create `hostapd.conf` file for each virtual Ethernet device, ref http://sources.buildroot.org/iwd/git/doc/8021x-wired-testing.txt:
+We will create configuration files in `~/gits/ns3_gazebo/ns3_testbed2/config`.
 
-    interface=veth0
+Create `hostapd.conf` file for each virtual Ethernet device, ref http://sources.buildroot.org/iwd/git/doc/8021x-wired-testing.txt.
+
+`hostapd_nns1.conf`:
+
+    interface=wifi_veth1
     driver=wired
     ieee8021x=1
     use_pae_group_addr=1
     eap_server=1
-    eap_user_file=hostapd.eap_user # replace with the right path
-    ca_cert=newcertca.crt # replace with your CA certificate path
-    server_cert=newcertca.crt # replace with your server certificate path (here I use the same as for the CA for simplicity)
+    eap_user_file=hostapd.eap_user
+    ca_cert=newcertca.crt
+    server_cert=newcertca.crt
 
-This needs files `hostapd.eap_user` and `newcertca.crt`.
+`hostapd_nns2.conf`:
+
+    interface=wifi_veth2
+    driver=wired
+    ieee8021x=1
+    use_pae_group_addr=1
+    eap_server=1
+    eap_user_file=hostapd.eap_user
+    ca_cert=newcertca.crt
+    server_cert=newcertca.crt
+
+These need files `hostapd.eap_user` and `newcertca.crt`.
 
 Create `hostapd.eap_user`, ref. http://sources.buildroot.org/iwd/git/doc/8021x-wired-testing.txt.  Put in this or equivalent:
 
@@ -152,7 +167,18 @@ Create `newcertca.crt`, ref. https://github.com/sensepost/hostapd-mana/wiki/Crea
 
 Run this from your nns window or use sudo and configure veth before moving it to nns.  From nns window:
 
-    hostapd hostapd_for_this_nns.conf
+nns1:
+
+    cd ~/gits/ns3_gazebo/ns3_testbed2/config
+    sudo ip netns exec nns1 /bin/bash
+    hostapd hostapd_nns1.conf
+
+nns2:
+
+    cd ~/gits/ns3_gazebo/ns3_testbed2/config
+    sudo ip netns exec nns2 /bin/bash
+    hostapd hostapd_nns2.conf
+
 
 Now for `wpa_supplicant`, ref. http://sources.buildroot.org/iwd/git/doc/8021x-wired-testing.txt:
 
