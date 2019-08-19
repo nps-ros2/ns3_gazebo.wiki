@@ -168,6 +168,13 @@ Create `newcertca.crt`, ref. https://github.com/sensepost/hostapd-mana/wiki/Crea
     openssl req -x509 -sha256 -days 365 -key server.key -in csr.csr -out server.pem
     ln -s server.pem newcertca.crt
 
+# Try
+Start ns-3:
+
+    cd ~/gits/ns3_gazebo/ns3_testbed2/ns3_mobility/build
+    ./ns3_mobility2 -c 2
+
+
 Run this from your nns window or use sudo and configure veth before moving it to nns.  From nns window:
 
 nns1:
