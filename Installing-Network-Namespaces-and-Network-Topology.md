@@ -122,7 +122,7 @@ Some links:
 * Configuring veth: http://sources.buildroot.org/iwd/git/doc/8021x-wired-testing.txt
 * About implementing 802.11ah for ns-3: https://www.researchgate.net/publication/301328811_Implementation_and_validation_of_an_IEEE_80211ah_module_for_NS-3#pf5
 * Generate ca_cert ca.pem certificate: https://github.com/sensepost/hostapd-mana/wiki/Creating-PSK-or-EAP-Networks
-* wpa_supplicant/hostapd doc: https://w1.fi/wpa_supplicant/devel.
+* wpa_supplicant/hostapd doc: https://w1.fi/wpa_supplicant/devel.  `wpa_supplicant.conf`: https://linux.die.net/man/5/wpa_supplicant.conf
 
 We will create configuration files in `~/gits/ns3_gazebo/ns3_testbed2/config`.
 
