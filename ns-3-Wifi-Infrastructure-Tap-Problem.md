@@ -10,9 +10,9 @@ Set up network namespaces `nns1` and `nns2` and network devices for each using r
 Setup for nns1:
 
     ip link add wifi_veth1 type veth peer name wifi_vethb1
-    ip address add 10.0.0.2/24 dev wifi_vethb1
+    ip address add 10.0.0.2/9 dev wifi_vethb1
     ip link set wifi_veth1 netns nns1
-    ip netns exec nns1 ip addr add 10.0.0.1/24  dev wifi_veth1
+    ip netns exec nns1 ip addr add 10.0.0.1/9  dev wifi_veth1
     ip link add name wifi_br1 type bridge
     ip link set wifi_br1 up
     ip link set wifi_vethb1 up
@@ -20,16 +20,16 @@ Setup for nns1:
     ip link set wifi_vethb1 master wifi_br1
     ip tuntap add wifi_tap1 mode tap
     ip addr flush dev wifi_tap1
-    ip address add 10.0.0.3/24 dev wifi_tap1
+    ip address add 10.0.0.3/9 dev wifi_tap1
     ip link set wifi_tap1 up
     ip link set wifi_tap1 master wifi_br1
 
 Setup for nns2:
 
     ip link add wifi_veth2 type veth peer name wifi_vethb2
-    ip address add 10.0.0.5/24 dev wifi_vethb2
+    ip address add 10.0.0.5/9 dev wifi_vethb2
     ip link set wifi_veth2 netns nns2
-    ip netns exec nns2 ip addr add 10.0.0.4/24  dev wifi_veth2
+    ip netns exec nns2 ip addr add 10.0.0.4/9  dev wifi_veth2
     ip link add name wifi_br2 type bridge
     ip link set wifi_br2 up
     ip link set wifi_vethb2 up
@@ -37,9 +37,13 @@ Setup for nns2:
     ip link set wifi_vethb2 master wifi_br2
     ip tuntap add wifi_tap2 mode tap
     ip addr flush dev wifi_tap2
-    ip address add 10.0.0.6/24 dev wifi_tap2
+    ip address add 10.0.0.6/9 dev wifi_tap2
     ip link set wifi_tap2 up
     ip link set wifi_tap2 master wifi_br2
+
+Here is the diagram for this setup:
+
+![nns_wifi_only](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_wifi_only.png)
 
 # ns-3 Program
 Compile the ns-3 test program to connect nns1 and nns2 with a mode: adhoc, infrastructure, or csma:
