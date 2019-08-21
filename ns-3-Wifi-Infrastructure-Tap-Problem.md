@@ -1,8 +1,8 @@
 # Problem
-Ping fails when running ns-3 to simulate Wifi Infrastructure mode with real nodes and simulated networks via ns-3 Tap.  Specifically, ping Station from AP results in ping hang and ping AP from Station results in Destination Host Unreachable.
+Ping fails when running ns-3 to simulate Wifi Infrastructure mode with real nodes and simulated networks via ns-3 Tap.  Specifically, ping Station from AP results in ping hang and ping AP from Station results in Destination Host Unreachable.  Ping works fine in Ad hoc and CSMA modes.
 
 # Problem Enviornment
-Ubuntu 18.4 with ns-3.29
+Ubuntu 18.4 with ns-3.29.
 
 ## Network Namespace and Network Device Configuration
 Set up network namespaces `nns1` and `nns2` and network devices for each using root privilege.  This provides address 10.0.0.1 for AP at nns1 and 10.0.0.4 for Sta at nns2:
