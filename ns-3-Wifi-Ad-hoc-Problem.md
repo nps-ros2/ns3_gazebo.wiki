@@ -55,8 +55,8 @@ Compile the ns-3 test program to connect nns1 and nns2 with a mode: adhoc, infra
 
 * Start nns2 in a window: open a window and type:
 
-    sudo /bin/bash
-    ip netns exec nns2 /bin/bash
+      sudo /bin/bash
+      ip netns exec nns2 /bin/bash
 
 * Start the ns-3 test program in a window: open a window and type:
 
