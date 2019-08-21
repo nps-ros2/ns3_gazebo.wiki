@@ -73,6 +73,8 @@ Compile the ns-3 test program to connect nns1 and nns2 with a mode: adhoc, infra
 
       ping 10.0.0.1
 
+* Try other ns3 modes: Type `Ctrl-C`, restart with `./ns3_wifi_tap_test -m adhoc` or `./ns3_wifi_tap_test -m csma` and see if ping works.  You do not need to restart the windows running nns1 and nns2.
+
 
 # References
 
