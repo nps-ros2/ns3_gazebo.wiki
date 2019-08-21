@@ -42,10 +42,36 @@ Setup for nns2:
     ip link set wifi_tap2 master wifi_br2
 
 # ns-3 Program
-Compile and run this ns-3 program to connect nns1 and nns2 with Ad hoc or Infrastructure Wifi:
+Compile the ns-3 test program to connect nns1 and nns2 with a mode: adhoc, infrastructure, or csma:
 
 `ns3_wifi_tap_test.cpp`
 
+# Run the Test
+
+* Start nns1 in a window: open a window and type:
+
+      sudo /bin/bash
+      ip netns exec nns1 /bin/bash
+
+* Start nns2 in a window: open a window and type:
+
+    sudo /bin/bash
+    ip netns exec nns2 /bin/bash
+
+* Start the ns-3 test program in a window: open a window and type:
+
+      cd <your path>
+      ./ns3_wifi_tap_test
+
+* Now check to see if ping works:
+
+  From nns1 AP window type:
+
+      ping 10.0.0.4
+
+  From nns2 Sta window type:
+
+      ping 10.0.0.1
 
 
 # References
