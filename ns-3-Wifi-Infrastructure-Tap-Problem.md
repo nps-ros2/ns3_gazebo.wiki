@@ -43,7 +43,7 @@ Setup for nns2:
 
 Here is the diagram for this setup:
 
-![nns_wifi_only](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_wifi_only.png)
+![nns detail](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_wifi_detail.png)
 
 # ns-3 Program
 Compile the ns-3 test program to connect nns1 and nns2 with a mode: adhoc, infrastructure, or csma:
