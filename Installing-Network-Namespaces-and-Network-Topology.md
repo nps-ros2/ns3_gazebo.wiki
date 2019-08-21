@@ -170,6 +170,7 @@ Create `newcertca.crt`, ref. https://github.com/sensepost/hostapd-mana/wiki/Crea
     ln -s server.pem newcertca.crt
 
 # Try
+Note: This failed.  It is included for completeness.
 Start ns-3:
 
     cd ~/gits/ns3_gazebo/ns3_testbed2/ns3_mobility/build
@@ -211,4 +212,32 @@ Create `wpa_supplicant.conf` configuration file:
 Run `wpa_supplicant` from nns:
 
     wpa_supplicant -i <veth1> -c <nns_specific_wpa_supplicant.conf
+
+# Demo of Infrastructure Failure
+This section presents demo code that we can put online to ask about the Infrastructure failure.  It will:
+
+* State the problem.
+* State the problem environment.
+* Present configuration for two Tap devices and two network namespaces.
+* Provide ns-3 code where users select the Ad hoc (working) or Infrastructure (failing) mode.
+* Provide instructions for running the two demos.
+* Cite references to ad hoc and Infrastructure examples.  Cite reference to https://core.ac.uk/download/pdf/44398769.pdf which describes the Infrastructure failure we also are encountering.
+* Present configuration for two Tap devices and two network namespaces.
+
+## Problem
+Ping fails when running ns-3 to simulate Wifi Infrastructure mode with real nodes and simulated networks via ns-3 Tap.  Specifically, ping Sta from AP results in ping hang and ping AP from Sta results in Destination host unreachable.
+
+## Problem Enviornment
+Ubuntu 18.4 with ns-3.29
+
+## Network Namespace and Network Device Configuration
+Set up network namespaces and network devices using root privilege:
+
+
+## References
+
+* Real nodes and simulated networks: https://www.nsnam.org/wiki/HOWTO_make_ns-3_interact_with_the_real_world
+* ns-3's example of Real nodes, simulated networks, Wifi Ad hoc: https://www.nsnam.org/doxygen/tap-wifi-virtual-machine_8cc_source.html
+* ns-3's example of Wifi Infrastructure: The ns-3 Wi-Fi Module Documentation, Release ns-3-dev, January 12, 2016 p. 17.
+* Similar trouble with ns-3 Wifi Adhoc mode when using Tap devices: Model of HTTP Adaptive Video Streaming, Dmytro Kasianenko, https://core.ac.uk/download/pdf/44398769.pdf, p. 22, accessed August 21, 2019.
 
