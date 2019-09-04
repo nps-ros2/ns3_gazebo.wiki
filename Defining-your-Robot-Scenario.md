@@ -2,31 +2,28 @@ Define the communication flows for your robot scenario using a spreadsheet.  Whe
 
 It defines publications and subscriptions for various nodes and one ground station along with their rate of transmit, size, and QoS settings.
 
-Here is the spreadsheet used in the demo:
-
-[example1.csv](https://github.com/nps-ros2/ns3_gazebo/blob/master/ns3_testbed/csv_setup/example1.csv)
-
-It looks like this:
+Here is the spreadsheet used in the demo shown as an exported CSV file:
 
     Publish,,,,,,,
     Node,Subscription,Frequency,Size,History,Depth,Reliability,Durability
-    R1,odometry,10,500,keep_last,0,reliable,volatile
-    R1,image,10,2500,keep_last,0,reliable,volatile
+    R2,odometry,10,500,keep_last,0,reliable,volatile
+    R2,image,10,2500,keep_last,0,reliable,volatile
     ,,,,,,,
-    R2-29,odometry,10,500,keep_last,0,reliable,volatile
-    R2-29,image,10,2500,keep_last,0,reliable,volatile
+    R3-29,odometry,10,500,keep_last,0,reliable,volatile
+    R3-29,image,10,2500,keep_last,0,reliable,volatile
     ,,,,,,,
     ,,,,,,,
     Subscribe,,,,,,,
     Node,Subscription,History,Depth,Reliability,Durability,,
-    GS,odometry,keep_last,0,reliable,volatile,,
-    GS,image,keep_last,0,reliable,volatile,,
+    R1,odometry,keep_last,0,reliable,volatile,,
+    R1,image,keep_last,0,reliable,volatile,,
+
 
 where:
 
-* Rows under `Publish` define publishers.  `node.create_publisher` will be called to instantiate each publisher.
-* Rows under `Subscribe` define subscriptions.  `node.create_publisher` will be called to instantiate each subscription.
-* Column `Node` identifies the robot node name, one of `GS`, `R1`, `R2`, `R3`, etc.  The number of `GS` and `R*` nodes is set using the count parameter you provide when running setup scripts.  Note that you may provide an inclusive range for robots, for example `R2-R29` for 28 robots from `R2` to `R29`.
+* `Publish` starts the publish section.  Rows in this section define publishers.  `node.create_publisher` is called to instantiate each publisher.
+* `Subscribe` starts the subscribe section. Rows in this section define subscriptions.  `node.create_publisher` is called to instantiate each subscription.
+* Column `Node` identifies the robot node name, starting with `R`, and one of `R1`, `R2`, `R3`, etc.  The number of `R*` nodes is set using the count parameter you provide when running setup scripts.  Note that you may provide an inclusive range for robots, for example `R2-R29` for 28 robots from `R2` to `R29`.
 * Column `Subscription` is the name of the subscription.
 * Publisher column `Frequency` is the publication frequency, in Hz.
 * Publisher column `Size` is the "payload" size.  The actual size may be twenty bytes larger.
