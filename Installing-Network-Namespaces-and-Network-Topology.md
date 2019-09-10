@@ -39,14 +39,14 @@ Notes:
 
 # Technical Details
 ## nns and Network Setup
-Script `nns_setup.py` installs several configurations:
+Script `nns_setup.py` installs network namespaces and network interfaces:
 
 * Network namespaces (nns)
 * Loopback
 * Wifi network
 * Direct (optional, may be discontinued)
 
-Here is the setup diagram:
+Here is the setup for two namespaces:
 
 ![nns detail](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_wifi_detail.png)
 
