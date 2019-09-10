@@ -96,9 +96,7 @@ Setup for nns2:
     ip link set wifi_tap2 master wifi_br2
 
 ## Wifi Infrastructure Mode
-Wifi infrastructure mode does not work.  Ping does not work.  More on this elsewhere.
-
-The rest of this page provides links and examines a hostapd effort that did not work.
+Wifi infrastructure mode does not work.  Ping does not work.  More on this elsewhere.  The rest of this page provides links and examines a hostapd effort that did not work.
 
 * GS attempts to ping Sta: destination host unreachable.
 * STA attempts to ping GS: ping request hangs.
