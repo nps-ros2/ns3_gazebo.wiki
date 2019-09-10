@@ -46,8 +46,8 @@ Where:
 # Setup
 Setup for this demo includes the following installation:
 
-* The ROS2 environment, see [[Installing the ROS2 Environment]]
-* The ns-3 (ns-3.29) Network Simulator, see [[Installing ns-3]]
+* The ROS2 environment
+* The ns-3 (ns-3.29) Network Simulator
 * The ns-3 Wifi Emulator Program
 * Network Namespaces and their network setup
 * Global Variables
@@ -55,7 +55,7 @@ Setup for this demo includes the following installation:
 Once setup is complete we run the talker-listener demo between separate network namespaces and between Gazebo and the host.
 
 # Install the ROS2 environment
-Install the ROS2 environment, see [[Installing the ROS2 Environment]].
+Install the ROS2 environment, see https://github.com/nps-ros2/nps-ros2-examples/wiki/Installing-the-ROS2-Environment.
 
 # Install ns-3
 Install the ns-3 network simulator, see [[Installing ns-3]].
