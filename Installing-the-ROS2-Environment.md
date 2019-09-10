@@ -1,1 +1,0 @@
-This page has moved to https://github.com/nps-ros2/nps-ros2-examples/wiki/Installing-the-ROS2-Environment
