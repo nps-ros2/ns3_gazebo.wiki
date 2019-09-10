@@ -11,16 +11,16 @@ Here is the default setup, with five network namespaces and Wifi ports:
 
 ![nns_wifi_only](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_wifi_only.png)
 
-It is invoked by typing:
+Perform this setup by typing:
 
     cd ~/gits/ns3_gazebo/scripts
     sudo ./nns_setup.py setup
 
-Here is a setup with two network namespaces, Wifi ports, and connections to the Host.  In this setup, the host connections are used to communicate with Gazebo.  In the future we may drop the `--include_direct` option in preference to communicating to the host through Unix Pipes because of the network communication burden.
+Here is a setup with two network namespaces, Wifi ports, and connections to the Host.  In this setup, the host connections are used to communicate with Gazebo.  In the future we may drop the `--include_direct` option in preference to communicating to the host through Unix pipes to avoid host-side network complexity.
 
 ![nns_simple with direct](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_simple.png)
 
-It is invoked by typing:
+Perform this setup by typing:
 
     cd ~/gits/ns3_gazebo/scripts
     sudo ./nns_setup.py setup --count 2 --include_direct
@@ -32,7 +32,7 @@ Notes:
       sudo ip netns list
       ip a
 
-* You can remove your configuration by restarting your system or by typing `teardown` instead of `setup, for example:
+* You can remove your configuration by restarting your system or by typing `teardown` instead of `setup`, for example:
 
       cd ~/gits/ns3_gazebo/scripts
       sudo ./nns_setup.py teardown
@@ -96,7 +96,9 @@ Setup for nns2:
     ip link set wifi_tap2 master wifi_br2
 
 ## Wifi Infrastructure Mode
-Unlike ad hoc mode, Infrastructure mode does not `ping`:
+Wifi infrastructure mode does not work.  Ping does not work.  More on this elsewhere.
+
+The rest of this page provides links and examines a hostapd effort that did not work.
 
 * GS attempts to ping Sta: destination host unreachable.
 * STA attempts to ping GS: ping request hangs.
