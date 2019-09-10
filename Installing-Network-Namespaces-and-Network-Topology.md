@@ -1,15 +1,19 @@
-Install network namespaces and their network devices by running the `nns_setup.py` script as root.
+Network namespaces allow multiple separate Wifi networks to exist on one system.
 
-Network namespaces allow multiple separate networks to exist on your system at once.  Commands that set up or configure to work in network namespaces require root privilege.
+Install network namespaces and their virtual network devices by running the `nns_setup.py` script as root:
 
-Options for `nns_setup.py` include:
+    cd ~/gits/ns3_gazebo/scripts
+    sudo ./nns_setup.py setup
 
-* `--count <count>`, default five to set up network namespaces `nns1`, `nns2`, ... .
-* `--include_direct` to include direct connections between network namespaces and the host.  To simplify your configuration, do not use this option unless you know you need it.
+Network namespaces are named `nns1`, `nns2`, ... `nns30`.  The IP for each is 10.0.0.1, 10.0.0.4, etc, respectively.  The default number of namespaces created is 30.  To uninstall, type `sudo ./nns_setup.py teardown` or reboot.
+
+
 
 Here is the default setup, with five network namespaces and Wifi ports:
 
-![nns_wifi_only](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_wifi_only.png)
+![nns with 4 Wifi](https://github.com/nps-ros2/ns3_gazebo/blob/master/drawings/nns_simple4.png)
+
+The network device of each network namespace is connected to a Linux Tap device.  By itself, this does nothi
 
 Perform this setup by typing:
 
