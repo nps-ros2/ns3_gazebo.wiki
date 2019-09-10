@@ -1,6 +1,6 @@
-Define the communication flows for your robot scenario using a spreadsheet.  When prepared, export this spreadsheet to CSV format so that your robots can read it when they start up.
+Define the communication flows for your robot scenario using a spreadsheet, then export it to CSV format so that your robots can access it when they start up.
 
-It defines publications and subscriptions for various nodes and one ground station along with their rate of transmit, size, and QoS settings.
+This spreadsheet defines *publications* and *subscriptions* for various nodes along with their transmission rate, size, and QoS settings.
 
 Here is the spreadsheet used in the demo shown as an exported CSV file:
 
