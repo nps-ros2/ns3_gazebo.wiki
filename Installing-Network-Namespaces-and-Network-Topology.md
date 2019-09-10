@@ -94,3 +94,6 @@ Setup for nns2:
     ip address add 10.0.0.6/9 dev wifi_tap2
     ip link set wifi_tap2 up
     ip link set wifi_tap2 master wifi_br2
+
+## Network Domains
+We used a subnet mask of `/9` to maximize the number of connections in our Wifi network.  It turns out that this is completely unnecessary because ad-hoc mode cannot support much more than ten connections  We should go back to standard `/24`for a default size of 253.
