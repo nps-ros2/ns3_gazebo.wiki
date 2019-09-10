@@ -1,5 +1,7 @@
 Welcome to the ns3_gazebo wiki!
 
+This repository holds work specific to ns-3 network simulation and ns-3 simulation integrated with Gazebo.  For basic ROS2 setup and introduction, please see https://github.com/nps-ros2/nps-ros2-examples/wiki/Installing-the-ROS2-Environment.
+
 Download:
 
 * Download Zip: Press `Clone or download` button.
