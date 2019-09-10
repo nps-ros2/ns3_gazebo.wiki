@@ -8,9 +8,9 @@ It is not practical to test robot autonomy logic and Wifi performance using real
 
 Here are the components involved, along with their associated problems:
 
-* Robot autonomy logic - logic may fail
-* Physical robot and enviornment - costly
-* Wifi network communication - channel may get congested, robot may move out of range
+* Robot autonomy logic: logic may fail
+* Physical robot and enviornment: costly
+* Wifi network communication: channel may get congested, robot may move out of range
 
 Here is an illustration showing these components:
 
@@ -80,8 +80,8 @@ Here is the resulting network namespace and network topology.  The setup script 
 
 Where:
 
-* Robot autonomy happens across simulated ns-3 Wifi using subnet 10.0.0.
-* Robot physics happens directly with Gazebo on the host using separate individual subnets: 10.0.1, 10.0.2, etc.
+* Robot autonomy traffic flows across simulated ns-3 Wifi using subnet 10.0.0.
+* Robot physics traffic flows directly with Gazebo on the host using separate individual subnets: 10.0.1, 10.0.2, etc.
 
 Note: When done, you may remove network namespaces and associated network settings by running `nns_setup.py` with the `teardown` option:
 
