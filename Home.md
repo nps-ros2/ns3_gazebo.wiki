@@ -15,5 +15,4 @@ Download:
       cd ns3_gazebo
       git remote set-url origin git@github.com:nps-ros2/ns3_gazebo.git
     
-
-
+An introduction to using ns-3 with Gazebo is available at [[ROS2 ns3 Gazebo Demo Part 1]].
