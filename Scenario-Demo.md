@@ -264,11 +264,11 @@ This configuration sets GS R1 to listen and for R2..R30 to transmit 500 bytes "o
 ## Latency
 Here is latency for ten robots, specifically, 9 publishers and 1 subscriber, 500 bytes `odometry` at 1Hz, using simtime timestamps:
 
-[ten_timing.pdf](screenshots/ten_timing.pdf)
+![ten_timing.pdf](screenshots/ten_timing.pdf)
 
 Here is latency using walltime instead of simtime timestamps:
 
-[ten_timing_walltime.pdf](screenshots/ten_timing_walltime.pdf)
+![ten_timing_walltime.pdf](screenshots/ten_timing_walltime.pdf)
 
 
 ## Notes
