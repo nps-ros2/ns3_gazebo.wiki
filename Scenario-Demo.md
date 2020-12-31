@@ -90,32 +90,30 @@ Start the root shell and the robots (R1, R2, R3, etc. depending on count) using 
 * `-p` Send received subscription metadata to the pipe that the GUI is listening to.
 * `-v` Verbose, print out received subscription metadata and some other diagnostics.
 
-# Demo 2: Ten nodes
+# Demo 2: Scenario builder
 
-* We run ten nodes: one GS and nine robots, each in their own network namespace.
+* We run multiple nodes, for example one GS and nine robots, each in their own network namespace.
 * My 4-CPU system does not keep up as manifested by CPU workload and pauses in ns-3 output.
 
 ## Input Data
-Robot data and QoS settings are configured for each ROS2 node:
+Robot data and QoS settings are configured for each ROS2 node.  This example configures 39 robots:
 
 ![example1](screenshots/example1.png)
 
-## Traffic Flow
-Received packet traffic is refreshed once per second.  Index is the message number for the message.  Size is the size of the message received, in bytes.  Latency is the delay in microseconds:
+## Traffic Flow Monitor
+Received packet traffic is refreshed once per second.  Index is the message number for the message.  Size is the size of the message received, in bytes.  Latency is the delay in microseconds.  Nine robots are monitored:
 
 ![ten_table](screenshots/ten_table.png)
 
 ## CPU Workload
-This 4-CPU system does not always keep up.
+This 4-CPU system does not always keep up, seen by one CPU always working at 100%:
 
 ![ten_workload](screenshots/ten_workload.png)
 
 ## ns-3 Positions
-The ten GS and robot x y z positions are refreshed at 10Hz.  GS is stationary.  Some Robots move out of range.
+The ten GS and robot x y z positions are refreshed at 10Hz.  GS is stationary.  Some Robots move out of range.  This is seen in the output of the ns3 mobility program:
 
 ![ten_ns3](screenshots/ten_ns3.png)
-
-
 
 # Comments
 
