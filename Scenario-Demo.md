@@ -124,3 +124,37 @@ The ten GS and robot x y z positions are refreshed at 10Hz.  GS is stationary.  
 * GUI consumes data from pipe once per second.
 * If a row in the GUI is blank, we zero the row.
 * Latency is in microseconds and is calculated as `current_time - data_timestamp`.
+
+# Demo 3: C++ Implementation
+To ensure the lack of scalability is not a result of the Python implementation, we port the robot code from Python to C++.
+## Setup
+Setup is similar to setup for part 1 except for the part about ROS2 Nodes. 
+
+### Build
+Instead of building Python nodes at `ns3_testbed_nodes` we build C++ nodes at `cpp_testbed_runner`:
+
+    cd ~/gits/ns3_gazebo/ns3_testbed/cpp_testbed_runner
+    colcon build
+
+### Set Global Variables
+Add this to `.initrc` or run it directly:
+
+    source ~/gits/ns3_gazebo/ns3_testbed/cpp_testbed_runner/install/local_setup.bash
+
+### Start the C++ Robots
+Launch the robots using the C++ `testbed_runner` program from the directory where Colcon built it, specifying to use pipes and network namespaces and to start 30 of them:
+
+    sudo /bin/bash
+    cd ~/gits/ns3_gazebo/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
+    ./testbed_runner -p -n -c 30
+
+## Results
+My 4-CPU system still does not keep up.  Ten nodes:
+## CPU Workload
+System monitor:
+
+![ten_c_system_monitor](screenshots/ten_c_system_monitor.png)
+
+`htop`:
+
+![ten_c_htop](screenshots/ten_c_htop.png)
