@@ -2,6 +2,13 @@ We use lessons learned from the ROS2 ns3 Gazebo Demos 1-3 to build this demo.
 
 Here we demonstrate defining an ad-hoc Wifi communication using a CSV file and testing network flows using ns-3 and a test launcher script.
 
+Here are the sections of this page:
+
+* Setup - Set up the environment to run the demos.
+* Demo 1: Proof of concept.  Here we show how we put together the ns-3 network simulator program, the testbed GUI showing performance, and the program that starts the robots.
+* Demo 2: Scenario builder.  Here we implement a parser for building the scenario from a CSV file.
+* Demo 3: C++.  Due to bottleneck performance, we reimplement robot code in C++ and observe the same bottleneck.
+* Demo 4: Simtime mode.  We test using simulation time instead of realtime, but DDS runs in realtime when managing DDS reliable protocol.
 # Setup
 
 Setup for this demo includes the following installation:
@@ -117,7 +124,7 @@ The ten GS and robot x y z positions are refreshed at 10Hz.  GS is stationary.  
 
 ![ten_ns3](screenshots/ten_ns3.png)
 
-# Comments
+## Comments
 
 * Uses Linux `pipe` to flow data from GS to pipe.
 * Uses custom codec to encode/decode data through pipe.
@@ -158,3 +165,116 @@ System monitor:
 `htop`:
 
 ![ten_c_htop](screenshots/ten_c_htop.png)
+
+# Demo 4: Simtime Mode
+
+We may be able to simulate the steady-state portion using ns-3 in simulation time mode instead of real-time mode.
+
+We still require network namespaces because DDS must run outside ns-3 (ns-3 does not simulate DDS).  DDS may use wall time for watchdog and discovery so we cannot properly simulate DDS timing unless we port DDS to use ns-3 simulation time instead of wall time.
+
+The approach is to export ns-3 simulation time into the robots.  Robots act on this time, not on wall time:
+
+* Robots transmit at intervals based on simulation time.
+* Robots receive data and timestamp receipt based on simulation time.
+
+We would use memory mapped IO (MMIO) for interprocess communication.  ns-3 writes simulation time to MMIO memory on each update of its simulation timer.  Robots read this MMIO memory to obtain simulation time instead of wall time.
+
+Here is a brief diagram of this approach:
+
+![ns3_sim_time](screenshots/ns3_sim_time.png)
+
+Note that DDS will still use wall time, so DDS will incorrectly retransmit packets if wall time times out and simulation time would have not timed out.  We could port DDS to read simulation time instead of wall time so DDS can be modeled accurately, too.
+
+# Goals
+
+* We do not need to measure DDS configuration time.  We can measure performance after network discovery has been set up.
+
+# Design
+## ns-3 design
+
+* Copy `~/repos/ns-3-allinone` to `~/repos/ns-3-custom`
+
+* Use class `shared_simetime_t` with interfaces `uint64_t t()` and `set_t(uint64_t)` allowing interfaces so processes can set or read simulation time via `sizeof(uint64_t)` bytes of shared memory named `/testbed_shared_simtime`.  ns-3 will write time in default units of nanoseconds.  Robots will read.  See `ns3_testbed2/ns3_simtime_support` for class, header, test program, and changes to ns-3.29.
+
+* Change file `ns-3.29/src/core/model/realtime-simulator-impl.cc` and `.h` so the scheduler also calls `set_t(t)` when it updates its simulation time.  To simplify code management, we put this class right into these files.  You may copy these changed files from the repository:
+
+      cd ~/repos/ns-3-custom/ns-3.29/src/core/model
+      cp ~/gits/ns3_gazebo/ns3_testbed2/ns3_simtime_support/changed-ns-3.29-files/realtime-simulator-impl.cc .
+      cp ~/gits/ns3_gazebo/ns3_testbed2/ns3_simtime_support/changed-ns-3.29-files/realtime-simulator-impl.h .
+
+* Rebuild ns-3, ref. https://github.com/nps-ros2/ns3_gazebo/wiki/Installing-ns-3:
+
+      cd ~/repos/ns-3-custom/ns-3.29
+      ./waf configure --enable-sudo
+      ./waf build
+
+* Change `.bashrc` so ns-3 accesses ns-3-custom:
+
+      export LD_LIBRARY_PATH=~/repos/ns-3-custom/ns-3.29/build/lib:$LD_LIBRARY_PATH
+      export PATH=$HOME/repos/ns-3-custom/ns-3.29/build/src/fd-net-device:$HOME/repos/ns-3-allinone/ns-3.29/build/src/tap-bridge:$PATH
+
+**Question**: Will simulation time update when there is no network traffic?
+
+## Robot design
+Change robot to read custom timestamp instead of chrono.  Specifically, replace function `_now()` with `shared_simtime_t::t()`.  Units are in nanoseconds.  This change is available in `ns3_testbed_simtime/cpp_testbed_runner`.  Build it:
+
+    cd ~/gits/ns3_gazebo/ns3_testbed_simtime/cpp_testbed_runner
+    colcon build
+
+# Run
+## Start ns-3
+Start ns-3, keep range length short
+
+    cd ~/gits/ns3_gazebo/ns3_testbed/ns3_mobility/build
+    ./ns3_mobility -c 5 -l 2
+
+## Start the Testbed GUI
+
+    cd ~/gits/ns3_gazebo/ns3_testbed/ns3_testbed_gui
+    ./tg.py
+
+## Start Wireshark
+
+    sudo wireshark
+
+## Define your Configuration
+This configuration sets GS R1 to listen and for R2..R30 to transmit 500 bytes "odometry" at 1 Hz.  Note that we do not use all 30 robots, the number is set in the ns-3 `ns3_mobility` program.
+
+    Publish,,,,,,,
+    Node,Subscription,Frequency,Size,History,Depth,Reliability,Durability
+    R2-30,odometry,1,500,keep_last,0,reliable,volatile
+    Subscribe,,,,,,,
+    Node,Subscription,History,Depth,Reliability,Durability,,
+    R1,odometry,keep_last,0,reliable,volatile,,
+    R1,image,keep_last,0,reliable,volatile,,
+
+## Start the Robots
+
+    sudo /bin/bash
+    cd ~/gits/ns3_gazebo/ns3_testbed_simtime/cpp_testbed_runner/build/cpp_testbed_runner
+    ./testbed_runner -p -n -c 10
+
+# Results
+
+## Upper Limit
+
+* 6 robots (5 publishers and 1 subscriber) transmitting 500 bytes and 2500 bytes at 10 Hz.
+* 10 robots (9 publishers and 1 subscriber) transmitting 500 bytes at 1 Hz.
+
+## Latency
+Here is latency for ten robots, specifically, 9 publishers and 1 subscriber, 500 bytes `odometry` at 1Hz, using simtime timestamps:
+
+[ten_timing.pdf](screenshots/ten_timing.pdf)
+
+Here is latency using walltime instead of simtime timestamps:
+
+[ten_timing_walltime.pdf](screenshots/ten_timing_walltime.pdf)
+
+
+## Notes
+
+* Our simulation time implementation may not be necessary.  We can watch the latency in the GUI.  Shortly after all robots have registered, latency will either continue to increase or will slowly decrease to a fraction of a second.
+* There is significantly more latency jitter when running ns-3 and robots on simtime rather than running using walltime.  Which is correct?
+* All messages from all robots are sent at once.  It would be more realistic to stagger transmission times between robots.  All at once is worst-case.
+
+
