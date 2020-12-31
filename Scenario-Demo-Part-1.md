@@ -1,0 +1,91 @@
+Here we demonstrate defining an ad-hoc Wifi communication using a CSV file and testing network flows using ns-3 and a test launcher script.
+
+# Setup
+
+Setup for this demo includes the following installation:
+
+* The ROS2 environment, see https://github.com/nps-ros2/ns3_gazebo/wiki/Installing-the-ROS2-Environment
+* The ns-3 (ns-3.29) Network Simulator, see https://github.com/nps-ros2/ns3_gazebo/wiki/Installing-ns-3
+* Setup for Network Namespaces and network devices, see https://github.com/nps-ros2/ns3_gazebo/wiki/Installing-Network-Namespaces-and-Network-Topology
+* Building the ns3 program and the ROS2 nodes
+* Setting up global variables
+* Defining your robot scenario
+
+Once setup is complete we run the talker-listener demo between separate network namespaces and between Gazebo and the host.
+
+# Install the ROS2 environment
+Install the ROS2 environment, see https://github.com/nps-ros2/nps-ros2-examples/wiki/Installing-the-ROS2-Environment
+
+# Install ns-3
+Install the ns-3 network simulator, see https://github.com/nps-ros2/ns3_gazebo/wiki/Installing-ns-3.
+
+# Install Network Namespaces and Network Topology
+Install network namespaces and their network devices as described at https://github.com/nps-ros2/ns3_gazebo/wiki/Installing-Network-Namespaces-and-Network-Topology.  In this example, use `--count 20` to support 1 Ground Station and 29 Robots.  Specifically:
+
+    cd ~/gits/ns3_gazebo/scripts
+    sudo ./nns_setup.py setup -c 20
+
+# Build the ns-3 Mobility Program
+Compile the `ns3_mobility` program that will provide a stationary antenna for `nns1` and moving antenna locations for nodes `nns2` and above:
+
+    cd ~/gits/ns3_gazebo/ns3_testbed/ns3_mobility
+    mkdir build
+    cd build
+    cmake ..
+    make
+
+# Build ROS2 Nodes
+Build the ROS2 GS and robot testbed nodes:
+
+    cd ~/gits/ns3_gazebo/ns3_testbed/ns3_testbed_nodes
+    colcon build
+
+# Set Global Variables for ROS2 Nodes
+Add this to `.initrc` or run it directly:
+
+    source ~/gits/ns3_gazebo/ns3_testbed/ns3_testbed_nodes/install/local_setup.bash
+
+# Set Global Variables for ns-3
+Define global variables so the `ns3_mobility` program can find ns-3 components when it runs.  Add this to your `.initrc` file:
+
+    # ns-3 compatibility
+    export LD_LIBRARY_PATH=~/repos/ns-3-allinone/ns-3.29/build/lib:$LD_LIBRARY_PATH
+    export PATH=$HOME/repos/ns-3-allinone/ns-3.29/build/src/fd-net-device:$HOME/repos/ns-3-allinone/ns-3.29/build/src/tap-bridge:$PATH
+
+# Define your Robot Scenario
+Define your robot communication and QoS setup as described in https://github.com/nps-ros2/ns3_gazebo/wiki/Defining-your-Robot-Scenario.
+
+# Start the Demo
+The ns3 testbed demo consists of these parts, each run in a separate command window:
+
+* The ns-3 network simulator program supporting mobility and Wifi for 20 nodes.
+* The testbed GUI showing communication latency and loss.
+* The Ground Station and the robots, communicating as defined by settings in your spreadsheet.
+
+## Start the ns-3 Program:
+
+    cd ~/gits/ns3_gazebo/ns3_testbed/ns3_mobility/build
+    ./ns3_mobility -c 20
+
+## Start the Testbed GUI:
+
+    cd ~/gits/ns3_gazebo/ns3_testbed/ns3_testbed_gui
+    ./tg.py
+
+## Start the GS and Swarm Robots
+* A root shell is required to start robot nodes within their own network namespaces.
+* Use your own CSV swarm setup file or use the default CSV setup file at `~/gits/ns3_gazebo/ns3_testbed/csv_setup/example1.csv`.
+
+Start the root shell and the robots (R1, R2, R3, etc. depending on count) using the `testbed_runner` program:
+
+    sudo /bin/bash
+    cd ~/gits/ns3_gazebo/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
+    ./testbed_runner.py -n -p -c 20
+
+`testbed_runner.py` supports several options:
+
+* `-c` The count of ROS2 nodes to start.
+* `-s` The CSV scenario setup file.
+* `-n` Run the nodes in network namespaces instead of the system network space.
+* `-p` Send received subscription metadata to the pipe that the GUI is listening to.
+* `-v` Verbose, print out received subscription metadata and some other diagnostics.
