@@ -185,12 +185,12 @@ Here is a brief diagram of this approach:
 
 Note that DDS will still use wall time, so DDS will incorrectly retransmit packets if wall time times out and simulation time would have not timed out.  We could port DDS to read simulation time instead of wall time so DDS can be modeled accurately, too.
 
-# Goals
+## Goals
 
 * We do not need to measure DDS configuration time.  We can measure performance after network discovery has been set up.
 
-# Design
-## ns-3 design
+## Design
+### ns-3 design
 
 * Copy `~/repos/ns-3-allinone` to `~/repos/ns-3-custom`
 
@@ -215,29 +215,29 @@ Note that DDS will still use wall time, so DDS will incorrectly retransmit packe
 
 **Question**: Will simulation time update when there is no network traffic?
 
-## Robot design
+### Robot design
 Change robot to read custom timestamp instead of chrono.  Specifically, replace function `_now()` with `shared_simtime_t::t()`.  Units are in nanoseconds.  This change is available in `ns3_testbed_simtime/cpp_testbed_runner`.  Build it:
 
     cd ~/gits/ns3_gazebo/ns3_testbed_simtime/cpp_testbed_runner
     colcon build
 
-# Run
-## Start ns-3
+## Run
+### Start ns-3
 Start ns-3, keep range length short
 
     cd ~/gits/ns3_gazebo/ns3_testbed/ns3_mobility/build
     ./ns3_mobility -c 5 -l 2
 
-## Start the Testbed GUI
+### Start the Testbed GUI
 
     cd ~/gits/ns3_gazebo/ns3_testbed/ns3_testbed_gui
     ./tg.py
 
-## Start Wireshark
+### Start Wireshark
 
     sudo wireshark
 
-## Define your Configuration
+### Define your Configuration
 This configuration sets GS R1 to listen and for R2..R30 to transmit 500 bytes "odometry" at 1 Hz.  Note that we do not use all 30 robots, the number is set in the ns-3 `ns3_mobility` program.
 
     Publish,,,,,,,
@@ -248,20 +248,20 @@ This configuration sets GS R1 to listen and for R2..R30 to transmit 500 bytes "o
     R1,odometry,keep_last,0,reliable,volatile,,
     R1,image,keep_last,0,reliable,volatile,,
 
-## Start the Robots
+### Start the Robots
 
     sudo /bin/bash
     cd ~/gits/ns3_gazebo/ns3_testbed_simtime/cpp_testbed_runner/build/cpp_testbed_runner
     ./testbed_runner -p -n -c 10
 
-# Results
+## Results
 
-## Upper Limit
+### Upper Limit
 
 * 6 robots (5 publishers and 1 subscriber) transmitting 500 bytes and 2500 bytes at 10 Hz.
 * 10 robots (9 publishers and 1 subscriber) transmitting 500 bytes at 1 Hz.
 
-## Latency
+### Latency
 Here is latency for ten robots, specifically, 9 publishers and 1 subscriber, 500 bytes `odometry` at 1Hz, using simtime timestamps:
 
 ![ten_timing.pdf](screenshots/ten_timing.pdf)
@@ -270,8 +270,7 @@ Here is latency using walltime instead of simtime timestamps:
 
 ![ten_timing_walltime.pdf](screenshots/ten_timing_walltime.pdf)
 
-
-## Notes
+### Notes
 
 * Our simulation time implementation may not be necessary.  We can watch the latency in the GUI.  Shortly after all robots have registered, latency will either continue to increase or will slowly decrease to a fraction of a second.
 * There is significantly more latency jitter when running ns-3 and robots on simtime rather than running using walltime.  Which is correct?
