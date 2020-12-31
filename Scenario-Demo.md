@@ -1,3 +1,5 @@
+We use lessons learned from the ROS2 ns3 Gazebo Demos 1-3 to build this demo.
+
 Here we demonstrate defining an ad-hoc Wifi communication using a CSV file and testing network flows using ns-3 and a test launcher script.
 
 # Setup
