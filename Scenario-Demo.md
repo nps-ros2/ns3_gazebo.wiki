@@ -126,7 +126,7 @@ The ten GS and robot x y z positions are refreshed at 10Hz.  GS is stationary.  
 * Latency is in microseconds and is calculated as `current_time - data_timestamp`.
 
 # Demo 3: C++ Implementation
-To ensure the lack of scalability is not a result of the Python implementation, we port the robot code from Python to C++.
+To ensure the lack of scalability is not a result of the Python implementation, we port the robot code from Python to C++.  Results shown indicate that there is still a bottleneck on one CPU.
 ## Setup
 Setup is similar to setup for part 1 except for the part about ROS2 Nodes. 
 
