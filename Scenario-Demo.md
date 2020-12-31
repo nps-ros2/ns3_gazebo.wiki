@@ -1,3 +1,5 @@
+We use lessons learned from the ROS2 ns3 Gazebo Demos 1-3 to build this demo.
+
 Here we demonstrate defining an ad-hoc Wifi communication using a CSV file and testing network flows using ns-3 and a test launcher script.
 
 # Setup
@@ -55,7 +57,7 @@ Define global variables so the `ns3_mobility` program can find ns-3 components w
 # Define your Robot Scenario
 Define your robot communication and QoS setup as described in https://github.com/nps-ros2/ns3_gazebo/wiki/Defining-your-Robot-Scenario.
 
-# Start the Demo
+# Demo 1 proof-of-concept
 The ns3 testbed demo consists of these parts, each run in a separate command window:
 
 * The ns-3 network simulator program supporting mobility and Wifi for 20 nodes.
@@ -89,3 +91,70 @@ Start the root shell and the robots (R1, R2, R3, etc. depending on count) using 
 * `-n` Run the nodes in network namespaces instead of the system network space.
 * `-p` Send received subscription metadata to the pipe that the GUI is listening to.
 * `-v` Verbose, print out received subscription metadata and some other diagnostics.
+
+# Demo 2: Scenario builder
+
+* We run multiple nodes, for example one GS and nine robots, each in their own network namespace.
+* My 4-CPU system does not keep up as manifested by CPU workload and pauses in ns-3 output.
+
+## Input Data
+Robot data and QoS settings are configured for each ROS2 node.  This example configures 39 robots:
+
+![example1](screenshots/example1.png)
+
+## Traffic Flow Monitor
+Received packet traffic is refreshed once per second.  Index is the message number for the message.  Size is the size of the message received, in bytes.  Latency is the delay in microseconds.  Nine robots are monitored:
+
+![ten_table](screenshots/ten_table.png)
+
+## CPU Workload
+This 4-CPU system does not always keep up, seen by one CPU always working at 100%:
+
+![ten_workload](screenshots/ten_workload.png)
+
+## ns-3 Positions
+The ten GS and robot x y z positions are refreshed at 10Hz.  GS is stationary.  Some Robots move out of range.  This is seen in the output of the ns3 mobility program:
+
+![ten_ns3](screenshots/ten_ns3.png)
+
+# Comments
+
+* Uses Linux `pipe` to flow data from GS to pipe.
+* Uses custom codec to encode/decode data through pipe.
+* GUI consumes data from pipe once per second.
+* If a row in the GUI is blank, we zero the row.
+* Latency is in microseconds and is calculated as `current_time - data_timestamp`.
+
+# Demo 3: C++ Implementation
+To ensure the lack of scalability is not a result of the Python implementation, we port the robot code from Python to C++.
+## Setup
+Setup is similar to setup for part 1 except for the part about ROS2 Nodes. 
+
+### Build
+Instead of building Python nodes at `ns3_testbed_nodes` we build C++ nodes at `cpp_testbed_runner`:
+
+    cd ~/gits/ns3_gazebo/ns3_testbed/cpp_testbed_runner
+    colcon build
+
+### Set Global Variables
+Add this to `.initrc` or run it directly:
+
+    source ~/gits/ns3_gazebo/ns3_testbed/cpp_testbed_runner/install/local_setup.bash
+
+### Start the C++ Robots
+Launch the robots using the C++ `testbed_runner` program from the directory where Colcon built it, specifying to use pipes and network namespaces and to start 30 of them:
+
+    sudo /bin/bash
+    cd ~/gits/ns3_gazebo/ns3_testbed/cpp_testbed_runner/build/cpp_testbed_runner
+    ./testbed_runner -p -n -c 30
+
+## Results
+My 4-CPU system still does not keep up.  Ten nodes:
+## CPU Workload
+System monitor:
+
+![ten_c_system_monitor](screenshots/ten_c_system_monitor.png)
+
+`htop`:
+
+![ten_c_htop](screenshots/ten_c_htop.png)
