@@ -55,7 +55,7 @@ Define global variables so the `ns3_mobility` program can find ns-3 components w
 # Define your Robot Scenario
 Define your robot communication and QoS setup as described in https://github.com/nps-ros2/ns3_gazebo/wiki/Defining-your-Robot-Scenario.
 
-# Start the Demo
+# Demo 1 proof-of-concept
 The ns3 testbed demo consists of these parts, each run in a separate command window:
 
 * The ns-3 network simulator program supporting mobility and Wifi for 20 nodes.
@@ -89,3 +89,38 @@ Start the root shell and the robots (R1, R2, R3, etc. depending on count) using 
 * `-n` Run the nodes in network namespaces instead of the system network space.
 * `-p` Send received subscription metadata to the pipe that the GUI is listening to.
 * `-v` Verbose, print out received subscription metadata and some other diagnostics.
+
+# Demo 2: Ten nodes
+
+* We run ten nodes: one GS and nine robots, each in their own network namespace.
+* My 4-CPU system does not keep up as manifested by CPU workload and pauses in ns-3 output.
+
+## Input Data
+Robot data and QoS settings are configured for each ROS2 node:
+
+![example1](screenshots/example1.png)
+
+## Traffic Flow
+Received packet traffic is refreshed once per second.  Index is the message number for the message.  Size is the size of the message received, in bytes.  Latency is the delay in microseconds:
+
+![ten_table](screenshots/ten_table.png)
+
+## CPU Workload
+This 4-CPU system does not always keep up.
+
+![ten_workload](screenshots/ten_workload.png)
+
+## ns-3 Positions
+The ten GS and robot x y z positions are refreshed at 10Hz.  GS is stationary.  Some Robots move out of range.
+
+![ten_ns3](screenshots/ten_ns3.png)
+
+
+
+# Comments
+
+* Uses Linux `pipe` to flow data from GS to pipe.
+* Uses custom codec to encode/decode data through pipe.
+* GUI consumes data from pipe once per second.
+* If a row in the GUI is blank, we zero the row.
+* Latency is in microseconds and is calculated as `current_time - data_timestamp`.
