@@ -9,6 +9,8 @@ Here are the sections of this page:
 * Demo 2: Scenario builder.  Here we implement a parser for building the scenario from a CSV file.
 * Demo 3: C++.  Due to bottleneck performance, we reimplement robot code in C++ and observe the same bottleneck.
 * Demo 4: Simtime mode.  We test using simulation time instead of realtime, but DDS runs in realtime when managing DDS reliable protocol.
+* Demo 5: Latency.  We perform more experiments to evaluate measured latency.
+
 # Setup
 
 Setup for this demo includes the following installation:
@@ -275,5 +277,37 @@ Here is latency using walltime instead of simtime timestamps:
 * Our simulation time implementation may not be necessary.  We can watch the latency in the GUI.  Shortly after all robots have registered, latency will either continue to increase or will slowly decrease to a fraction of a second.
 * There is significantly more latency jitter when running ns-3 and robots on simtime rather than running using walltime.  Which is correct?
 * All messages from all robots are sent at once.  It would be more realistic to stagger transmission times between robots.  All at once is worst-case.
+
+# Demo 5: Latency
+Latency in part 4 seems high.  This page examines latency with five and then with two nodes, distance between robots is 0 to 2 meters.
+
+Rather than testing with Zhaolin's setup of 1 transmitter and 4 receivers, I used 4 transmitters and 1 receiver to fit the data capture code.  The first results are for 5 robots, the third result is for 2 robots.
+
+## 5 Robots
+4 transmit 1 receive
+
+### All Transmit at the Same Time.
+
+4 transmit 1 receive, transmitting at the same time averages 1.5 and more milliseconds latency:
+
+[ten_5_4_1.pdf](screenshots/ten_5_4_1.pdf)
+
+### Staggered Transmission
+4 transmit 1 receive, staggered starting times averages about 1.5ms latency:
+
+[ten_5_4_1_staggered.pdf](screenshots/ten_5_4_1_staggered.pdf)
+
+## 2 Robots
+1 transmit 1 receive
+
+1 transmit 1 receive exhibited intermittent results.  Sometimes delay was 0.7 ms, sometimes 1.0 ms:
+
+[ten_2_1_1.pdf](screenshots/ten_2_1_1.pdf)
+
+## Conclusions
+
+* The latency we measured may be appropriate.
+* The inconsistency in delay in the 2 Robots scenario may be troubling
+* We can try more experiments: take larger samples and test with all swarm sizes from 2 to 10.
 
 
