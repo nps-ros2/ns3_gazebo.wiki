@@ -281,7 +281,7 @@ Here is latency using walltime instead of simtime timestamps:
 # Demo 5: Latency
 Latency in part 4 seems high.  This page examines latency with five and then with two nodes, distance between robots is 0 to 2 meters.
 
-Rather than testing with Zhaolin's setup of 1 transmitter and 4 receivers, I used 4 transmitters and 1 receiver to fit the data capture code.  The first results are for 5 robots, the third result is for 2 robots.
+Rather than testing with 1 transmitter and 4 receivers, I used 4 transmitters and 1 receiver to fit the data capture code.  The first results are for 5 robots, the third result is for 2 robots.
 
 ## 5 Robots
 4 transmit 1 receive
@@ -310,4 +310,12 @@ Rather than testing with Zhaolin's setup of 1 transmitter and 4 receivers, I use
 * The inconsistency in delay in the 2 Robots scenario may be troubling
 * We can try more experiments: take larger samples and test with all swarm sizes from 2 to 10.
 
+## Extended run
+Here is latency over 15 minutes for R1-R2 communication.  Note popular latency regions and periodicity:
+
+[large_dataset.csv.pdf](screenshots/large_dataset.csv.pdf)
+
+Here is latency using the original setup:
+
+[z_10hz.csv.pdf](screenshots/z_10hz.csv.pdf)
 
